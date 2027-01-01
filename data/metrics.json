@@ -1,0 +1,56 @@
+{
+  "projects": {
+    "life": {
+      "repo": "https://github.com/nguyenmaudung/life-mortality-profit-testing",
+      "live": "https://nguyenmaudung-life-mortality.streamlit.app/",
+      "browser": "https://nguyenmaudung.github.io/life-mortality-profit-testing/",
+      "metrics": {
+        "tables": 54,
+        "margin_pct": 5.0,
+        "irr_pct": 18.8,
+        "payback_year": 9,
+        "e65_cohort": 19.35,
+        "e65_static": 18.2,
+        "backtest_rmse_model": 0.122,
+        "backtest_rmse_flat": 0.088,
+        "longevity_floor_pct": 1.09
+      }
+    },
+    "risk": {
+      "repo": "https://github.com/nguyenmaudung/collective-risk-ruin-lab",
+      "live": "https://nguyenmaudung-risk-ruin.streamlit.app/",
+      "browser": "https://nguyenmaudung.github.io/collective-risk-ruin-lab/",
+      "metrics": {
+        "claims": 26444,
+        "tail_index": 0.9,
+        "capital_gross_meur": 9.4,
+        "capital_xl100_meur": 0.5
+      }
+    },
+    "alm": {
+      "repo": "https://github.com/nguyenmaudung/actuarial-alm-yield-curve-copilot",
+      "live": "https://nguyenmaudung-treasury-alm.streamlit.app/",
+      "browser": "https://nguyenmaudung.github.io/actuarial-alm-yield-curve-copilot/",
+      "metrics": {
+        "curve_days": 1248,
+        "liability_pv_musd": 16.3,
+        "down200_unimmunized_musd": -2.37,
+        "down200_matched_kusd": 7.9
+      }
+    },
+    "brailleguard": {
+      "repo": "https://github.com/nguyenmaudung/braille-ai-jam-2026",
+      "live": "https://nguyenmaudung-brailleguard.streamlit.app/",
+      "metrics": {}
+    },
+    "finhub": {
+      "repo": "https://github.com/nguyenmaudung/finhub-tracker",
+      "live": "https://nguyenmaudung.github.io/finhub-tracker/",
+      "metrics": {
+        "paths": 1200,
+        "loading_low_pct": 33,
+        "loading_high_pct": 40
+      }
+    }
+  }
+}

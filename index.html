@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyen Mau Dung · actuarial portfolio</title>
+<meta name="description" content="Aspiring actuary · Actuarial science &amp; data analytics, Fall 2027">
+<meta property="og:title" content="Nguyen Mau Dung · actuarial portfolio">
+<meta property="og:description" content="Aspiring actuary · Actuarial science &amp; data analytics, Fall 2027">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nguyenmaudung.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Nguyen Mau Dung <span>(Daniel)</span></h1>
+    <p class="headline">Aspiring actuary · Actuarial science &amp; data analytics, Fall 2027</p>
+    <p class="summary">I am a senior in Ho Chi Minh City applying to study actuarial science and data analytics in the U.S. I like turning uncertain money questions into models that can be checked.</p>
+    <ul class="badges"><li class="badge">SOA Exam P passed, Nov 2026 (preliminary)</li><li class="badge">Preparing Exam FM</li></ul>
+    <div class="actions"><a class="btn" href="https://www.linkedin.com/in/dung-mau-nguyen">LinkedIn</a><a class="btn" href="https://github.com/nguyenmaudung">GitHub</a><a class="btn" href="mailto:nguyenmaudung79@gmail.com">Email</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="featured">
+    <h2 id="featured">Actuarial projects</h2>
+    <div class="grid one">
+    <article class="card featured">
+      
+      <div class="body">
+        <p class="question">What does a 20-year term policy earn, and how much can longevity cost?</p>
+        <h3>Life mortality, reserves and profit testing</h3>
+        <p>Lee-Carter projection on U.S. life tables, premiums, reserves, a profit test (also as a live-formula Excel workbook) and annuity longevity risk. It reports the backtest the model failed.</p>
+        <ul class="chips"><li class="chip">54 life tables</li><li class="chip">5.0% margin</li><li class="chip">18.8% IRR</li><li class="chip">payback in year 9</li></ul>
+        <ul class="topics"><li class="topic">Life contingencies</li><li class="topic">Mortality projection</li><li class="topic">Profit testing</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung-life-mortality.streamlit.app/">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/life-mortality-profit-testing">Code</a><a class="btn" href="https://nguyenmaudung.github.io/life-mortality-profit-testing/">Runs in your browser</a></div>
+      </div>
+    </article>
+    <article class="card featured">
+      
+      <div class="body">
+        <p class="question">How much capital does a motor book need, and what does reinsurance buy?</p>
+        <h3>Collective risk, reinsurance and ruin</h3>
+        <p>Heavy-tailed claim sizes, annual loss by FFT, Panjer and simulation, excess of loss, quota share and stop-loss, ruin bounds and optimal retention.</p>
+        <ul class="chips"><li class="chip">26,444 real claim amounts</li><li class="chip">Pareto tail index 0.9</li><li class="chip">99.5% capital: EUR 9.4M gross, 0.5M with XL</li></ul>
+        <ul class="topics"><li class="topic">Aggregate loss models</li><li class="topic">Reinsurance</li><li class="topic">Ruin theory</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung-risk-ruin.streamlit.app/">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/collective-risk-ruin-lab">Code</a><a class="btn" href="https://nguyenmaudung.github.io/collective-risk-ruin-lab/">Runs in your browser</a></div>
+      </div>
+    </article>
+    <article class="card featured">
+      
+      <div class="body">
+        <p class="question">How do you protect a long liability when the whole curve moves?</p>
+        <h3>Treasury yield curve and asset-liability management</h3>
+        <p>Bootstraps daily U.S. Treasury curves, immunizes a liability two ways, matches its cash flows exactly and stress-tests the result. A retrieval helper answers only from computed numbers.</p>
+        <ul class="chips"><li class="chip">1,248 daily curves</li><li class="chip">$16.3M liability</li><li class="chip">-200 bp: $2.37M lost unhedged, $7.9K gained when matched</li></ul>
+        <ul class="topics"><li class="topic">Exam FM</li><li class="topic">Immunization</li><li class="topic">Key rate durations</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung-treasury-alm.streamlit.app/">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/actuarial-alm-yield-curve-copilot">Code</a><a class="btn" href="https://nguyenmaudung.github.io/actuarial-alm-yield-curve-copilot/">Runs in your browser</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section aria-labelledby="more">
+    <h2 id="more">Also built</h2>
+    <div class="grid three">
+    <article class="card">
+      
+      <div class="body">
+        <h3>FinHub Tracker</h3>
+        <p>Plans U.S. college costs from abroad and stress-tests the funding plan on simulated markets.</p>
+        <ul class="chips"><li class="chip">1,200 market paths</li><li class="chip">33-40% extra saving for 90% confidence</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung.github.io/finhub-tracker/">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/finhub-tracker">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      
+      <div class="body">
+        <h3>MathForge</h3>
+        <p>SAT and AP math practice around a diagnose, practice and review loop, with worked solutions and a Digital-SAT-style mock test.</p>
+        <ul class="chips"><li class="chip">Skill estimates borrow from credibility theory</li></ul>
+        <div class="actions"><a class="btn" href="https://mathforge-blush.vercel.app">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/mathforge">Code</a></div>
+      </div>
+    </article>
+    <article class="card">
+      
+      <div class="body">
+        <h3>BrailleGuard AI</h3>
+        <p>Braille quality check for medicine packaging. My idea; I led a team of three. An MVP with a simulated inference engine: unreadable photos go to human review.</p>
+        <ul class="chips"><li class="chip">AI-JAM US 2026: 9th of 840 entries</li><li class="chip">Silver Award, Healthcare</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung-brailleguard.streamlit.app">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/braille-ai-jam-2026">Code</a></div>
+      </div>
+    </article>
+    </div>
+  </section>
+  <section class="columns">
+    <div>
+      <h2>Experience</h2>
+      <ul class="list"><li><span>Data Analyst Intern (part-time) · EON TECH</span><span class="when">Dec 2026 - present</span></li><li><span>Audit Intern · Global Auditing</span><span class="when">May - Sep 2026</span></li><li><span>Volunteer Data Analyst (remote) · VoteGuard International</span><span class="when">Jan - May 2026</span></li><li><span>Accounting &amp; Financial Data Intern · GACC Global Accounting</span><span class="when">May - Sep 2025</span></li></ul>
+      <h2>Honors</h2>
+      <ul class="list"><li>AI-JAM US 2026: 9th of 840 entries, Silver Award (Healthcare)</li><li>Basketball captain: MVP, National Youth &amp; University Championship; VBA U16 3x3 national champion</li><li>Academic Excellence Award, Vinschool, 2025-26</li></ul>
+    </div>
+    <div>
+      <h2>Used in the projects</h2>
+      <ul class="topics"><li class="topic">Python</li><li class="topic">Streamlit</li><li class="topic">TypeScript</li><li class="topic">React</li><li class="topic">Next.js</li><li class="topic">Probability (Exam P)</li><li class="topic">Interest theory</li><li class="topic">Life contingencies</li><li class="topic">Aggregate loss models</li><li class="topic">Git and CI</li></ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>The projects were built with AI coding assistants. Figures come from each project&#x27;s tested code; no credentialed actuary has reviewed them.</p>
+  <p><a href="https://github.com/nguyenmaudung/nguyenmaudung.github.io">Source of this page</a></p>
+</footer>
+</body>
+</html>

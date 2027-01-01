@@ -1,0 +1,122 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #16202e;
+  --muted: #56657a;
+  --line: #e3e8f0;
+  --brand: #1f4e79;
+  --brand-2: #0f7c8c;
+  --accent: #d95f02;
+  --shadow: 0 1px 2px rgba(16, 32, 56, 0.06), 0 8px 24px rgba(16, 32, 56, 0.07);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c121b;
+    --surface: #141c28;
+    --text: #e8eef7;
+    --muted: #9fb0c5;
+    --line: #243042;
+    --brand: #8cc4f2;
+    --brand-2: #5fd0dc;
+    --accent: #ffad66;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.hero {
+  background: linear-gradient(135deg, #14304f 0%, #1f4e79 55%, #0f7c8c 100%);
+  color: #ffffff;
+  padding: 4.5rem 0 3.5rem;
+}
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0.25rem 0; }
+.hero h1 span { font-weight: 400; opacity: 0.75; }
+.hero .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.8rem; opacity: 0.8; margin: 0; }
+.hero .headline { font-size: 1.2rem; margin: 0.5rem 0; }
+.hero .summary { max-width: 62ch; opacity: 0.92; }
+.hero .btn { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
+.hero .btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+ul { list-style: none; padding: 0; margin: 0; }
+
+.badges, .chips, .topics, .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.badges { margin: 1.25rem 0; }
+.badge { border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.9rem; }
+
+h2 { margin: 3rem 0 1.25rem; font-size: 1.45rem; color: var(--brand); }
+h3 { margin: 0.1rem 0 0.4rem; font-size: 1.2rem; line-height: 1.35; }
+
+.grid { display: grid; gap: 1.5rem; }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card .body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1; }
+.card p { margin: 0; color: var(--muted); }
+.card .actions { margin-top: auto; padding-top: 0.5rem; }
+.question { font-weight: 600; color: var(--brand-2) !important; }
+
+.shot { display: block; background: var(--line); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+@media (min-width: 860px) {
+  .card.featured { flex-direction: row; }
+  .card.featured .shot { width: 46%; flex: none; border-right: 1px solid var(--line); }
+  .card.featured:nth-child(even) { flex-direction: row-reverse; }
+  .card.featured:nth-child(even) .shot { border-right: 0; border-left: 1px solid var(--line); }
+}
+
+.chip {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.topic {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.4rem 0.9rem;
+  color: var(--brand);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.btn:hover { border-color: var(--brand); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.columns { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.when { color: var(--muted); white-space: nowrap; }
+
+footer { color: var(--muted); font-size: 0.9rem; padding: 3rem 0; }
+footer a { color: var(--brand); }
