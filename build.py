@@ -110,6 +110,10 @@ def render(content: dict, metrics: dict) -> str:
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nguyenmaudung.github.io/">
+<meta property="og:image" content="https://nguyenmaudung.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
