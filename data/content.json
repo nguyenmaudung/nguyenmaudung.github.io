@@ -1,26 +1,28 @@
 {
   "name": "Nguyen Mau Dung",
   "nickname": "Daniel",
-  "headline": "Aspiring actuary · Actuarial science & data analytics, Fall 2027",
-  "summary": "I am a senior in Ho Chi Minh City applying to study actuarial science and data analytics in the U.S. I like turning uncertain money questions into models that can be checked.",
+  "headline": "Aspiring actuary · high school senior, class of 2027",
+  "summary": "I am a senior in Ho Chi Minh City applying to study actuarial science and data analytics in the U.S. from Fall 2027. I like turning uncertain money questions into models that can be checked.",
   "badges": [
     "SOA Exam P passed, Nov 2026 (preliminary)",
-    "Preparing Exam FM"
+    "Preparing for SOA Exam FM"
   ],
   "links": {
     "linkedin": "https://www.linkedin.com/in/dung-mau-nguyen",
     "github": "https://github.com/nguyenmaudung",
     "email": "mailto:nguyenmaudung79@gmail.com"
   },
+  "disclosure": "How these were built: with AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.",
   "featured": [
     {
       "key": "life",
       "title": "Life mortality, reserves and profit testing",
       "question": "What does a 20-year term policy earn, and how much can longevity cost?",
-      "what": "Lee-Carter projection on U.S. life tables, premiums, reserves, a profit test (also as a live-formula Excel workbook) and annuity longevity risk. It reports the backtest the model failed.",
+      "what": "Projects U.S. death rates with the Lee-Carter method, prices a 20-year term policy, builds its reserves and profit test, and estimates longevity risk for annuities. It reports the backtest the model failed.",
+      "alt": "Bar chart of expected profit by policy year for a 20-year term policy",
       "chips": [
         "{life.tables} life tables",
-        "{life.margin_pct}% margin",
+        "{life.margin_pct}% profit margin",
         "{life.irr_pct}% IRR",
         "payback in year {life.payback_year}"
       ],
@@ -28,17 +30,22 @@
         "Life contingencies",
         "Mortality projection",
         "Profit testing"
-      ]
+      ],
+      "links": {
+        "Excel workbook": "https://github.com/nguyenmaudung/life-mortality-profit-testing/blob/main/reports/profit_test.xlsx"
+      }
     },
     {
       "key": "risk",
       "title": "Collective risk, reinsurance and ruin",
-      "question": "How much capital does a motor book need, and what does reinsurance buy?",
-      "what": "Heavy-tailed claim sizes, annual loss by FFT, Panjer and simulation, excess of loss, quota share and stop-loss, ruin bounds and optimal retention.",
+      "question": "How much capital does an auto insurer need, and what does reinsurance buy?",
+      "what": "Models a year of auto claims with very large outliers, combines claim count and size three ways (FFT, Panjer recursion, simulation), and tests how quota share, excess-of-loss and stop-loss reinsurance change capital and the chance of ruin.",
+      "alt": "Line chart of ruin probability against starting surplus under four reinsurance programmes",
       "chips": [
-        "{risk.claims} real claim amounts",
-        "Pareto tail index {risk.tail_index}",
-        "99.5% capital: EUR {risk.capital_gross_meur}M gross, {risk.capital_xl100_meur}M with XL"
+        "{risk.claims} French motor claim amounts",
+        "heavy tail (GPD shape {risk.tail_index})",
+        "99.5% one-year capital: EUR {risk.capital_gross_meur}M",
+        "EUR {risk.capital_xl100_meur}M with cover above EUR 100K per claim"
       ],
       "topics": [
         "Aggregate loss models",
@@ -50,11 +57,12 @@
       "key": "alm",
       "title": "Treasury yield curve and asset-liability management",
       "question": "How do you protect a long liability when the whole curve moves?",
-      "what": "Bootstraps daily U.S. Treasury curves, immunizes a liability two ways, matches its cash flows exactly and stress-tests the result. A retrieval helper answers only from computed numbers.",
+      "what": "Builds daily U.S. Treasury yield curves, protects a long liability against rate moves with two immunization methods and exact cash-flow matching, and stress-tests the gap. A question panel answers only from the computed numbers.",
+      "alt": "Line chart of three U.S. Treasury par yield curves, including the most inverted one",
       "chips": [
         "{alm.curve_days} daily curves",
         "${alm.liability_pv_musd}M liability",
-        "-200 bp: ${alm.down200_unimmunized_musd:abs}M lost unhedged, ${alm.down200_matched_kusd}K gained when matched"
+        "rates down 2 points: ${alm.down200_unimmunized_musd:abs}M lost unhedged, ${alm.down200_matched_kusd}K gained with key-rate matching"
       ],
       "topics": [
         "Exam FM",
@@ -68,31 +76,37 @@
       "key": "finhub",
       "title": "FinHub Tracker",
       "what": "Plans U.S. college costs from abroad and stress-tests the funding plan on simulated markets.",
+      "alt": "Bar chart of monthly saving needed on average and at 90% confidence",
       "chips": [
         "{finhub.paths} market paths",
         "{finhub.loading_low_pct}-{finhub.loading_high_pct}% extra saving for 90% confidence"
       ],
       "links": {
         "Live app": "https://nguyenmaudung.github.io/finhub-tracker/",
-        "Code": "https://github.com/nguyenmaudung/finhub-tracker"
+        "Code": "https://github.com/nguyenmaudung/finhub-tracker",
+        "Derivation": "https://github.com/nguyenmaudung/finhub-tracker/blob/main/DERIVATION.md",
+        "Model risk log": "https://github.com/nguyenmaudung/finhub-tracker/blob/main/POSTMORTEM.md"
       }
     },
     {
       "key": "mathforge",
       "title": "MathForge",
       "what": "SAT and AP math practice around a diagnose, practice and review loop, with worked solutions and a Digital-SAT-style mock test.",
+      "alt": "Drawing of a curve with its tangent line",
       "chips": [
         "Skill estimates borrow from credibility theory"
       ],
       "links": {
         "Live app": "https://mathforge-blush.vercel.app",
-        "Code": "https://github.com/nguyenmaudung/mathforge"
+        "Code": "https://github.com/nguyenmaudung/mathforge",
+        "Method": "https://mathforge-blush.vercel.app/method"
       }
     },
     {
       "key": "brailleguard",
       "title": "BrailleGuard AI",
       "what": "A prototype for checking the braille on medicine boxes. My idea; I led a team of three. MVP with simulated inference: there is no trained model yet, and uploaded photos are never passed automatically.",
+      "alt": "Built-in example: a synthetic medicine label with three braille cells marked as defects",
       "chips": [
         "AI-JAM US 2026: 9th of 840 entries",
         "Silver Award, Healthcare"
@@ -107,22 +121,34 @@
     {
       "role": "Data Analyst Intern (part-time)",
       "where": "EON TECH",
-      "when": "Dec 2026 - present"
+      "when": "Dec 2026 - present",
+      "detail": "Onboarding in Python, Office tools and AI retrieval (RAG) workflows."
     },
     {
       "role": "Audit Intern",
       "where": "Global Auditing",
-      "when": "May - Sep 2026"
+      "when": "May - Sep 2026",
+      "detail": "General-ledger data into Excel working papers; marked checked entries and reported unusual items."
     },
     {
       "role": "Volunteer Data Analyst (remote)",
       "where": "VoteGuard International",
-      "when": "Jan - May 2026"
+      "when": "Jan - May 2026",
+      "detail": "Public election-risk data: source citations and verification notes."
     },
     {
       "role": "Accounting & Financial Data Intern",
       "where": "GACC Global Accounting",
-      "when": "May - Sep 2025"
+      "when": "May - Sep 2025",
+      "detail": "Invoices, vouchers and bank statements, with checks in Excel."
+    }
+  ],
+  "education": [
+    {
+      "role": "Vinschool Central Park, Ho Chi Minh City",
+      "where": "",
+      "when": "Class of 2027",
+      "detail": "AP Calculus BC, Statistics, Microeconomics and Macroeconomics (self-study, exams May 2027)."
     }
   ],
   "honors": [
@@ -130,18 +156,14 @@
     "Basketball captain: MVP, National Youth & University Championship; VBA U16 3x3 national champion",
     "Academic Excellence Award, Vinschool, 2025-26"
   ],
+  "skills_title": "Tools used in the projects",
   "skills": [
     "Python",
+    "Excel",
     "Streamlit",
     "TypeScript",
     "React",
     "Next.js",
-    "Probability (Exam P)",
-    "Interest theory",
-    "Life contingencies",
-    "Aggregate loss models",
     "Git and CI"
-  ],
-  "disclosure": "The projects were built with AI coding assistants. Figures come from each project's tested code; no credentialed actuary has reviewed them.",
-  "skills_title": "Used in the projects"
+  ]
 }

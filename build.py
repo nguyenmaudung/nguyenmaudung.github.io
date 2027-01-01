@@ -24,9 +24,15 @@ def fill(text: str, metrics: dict) -> str:
     return TOKEN.sub(value, text)
 
 
-def _links(links: dict[str, str]) -> str:
+def _links(links: dict[str, str], subject: str = "") -> str:
+    """Buttons; with a subject, each gets a distinct accessible name."""
+
+    def name(label: str) -> str:
+        return f' aria-label="{escape(label)}: {escape(subject)}"' if subject else ""
+
     return "".join(
-        f'<a class="btn" href="{escape(url)}">{escape(label)}</a>' for label, url in links.items()
+        f'<a class="btn" href="{escape(url)}"{name(label)}>{escape(label)}</a>'
+        for label, url in links.items()
     )
 
 
@@ -34,31 +40,33 @@ def _chips(chips: list[str], metrics: dict, css: str = "chip") -> str:
     return "".join(f'<li class="{css}">{escape(fill(chip, metrics))}</li>' for chip in chips)
 
 
-def _shot(key: str, title: str, url: str) -> str:
-    image = f"assets/img/{key}.jpg"
+def _shot(card: dict, eager: bool = False) -> str:
+    image = f"assets/img/{card['key']}.jpg"
     if not (ROOT / image).is_file():
         return ""
+    loading = "" if eager else ' loading="lazy"'
     return (
-        f'<a class="shot" href="{escape(url)}"><img src="{image}" loading="lazy" '
-        f'alt="Chart for {escape(title)}"></a>'
+        f'<div class="shot"><img src="{image}" width="1000" height="720"{loading} '
+        f'alt="{escape(card["alt"])}"></div>'
     )
 
 
-def _featured(card: dict, metrics: dict) -> str:
+def _featured(card: dict, metrics: dict, first: bool = False) -> str:
     project = metrics["projects"][card["key"]]
     links = {"Live app": project["live"], "Code": project["repo"]}
     if "browser" in project:
-        links["Runs in your browser"] = project["browser"]
+        links["Browser version"] = project["browser"]
+    links.update(card.get("links", {}))
     return f"""
     <article class="card featured">
-      {_shot(card["key"], card["title"], project["live"])}
+      {_shot(card, eager=first)}
       <div class="body">
         <p class="question">{escape(card["question"])}</p>
         <h3>{escape(card["title"])}</h3>
         <p>{escape(card["what"])}</p>
         <ul class="chips">{_chips(card["chips"], metrics)}</ul>
         <ul class="topics">{_chips(card["topics"], metrics, "topic")}</ul>
-        <div class="actions">{_links(links)}</div>
+        <div class="actions">{_links(links, card["title"])}</div>
       </div>
     </article>"""
 
@@ -66,12 +74,12 @@ def _featured(card: dict, metrics: dict) -> str:
 def _more(card: dict, metrics: dict) -> str:
     return f"""
     <article class="card">
-      {_shot(card["key"], card["title"], card["links"]["Live app"])}
+      {_shot(card)}
       <div class="body">
         <h3>{escape(card["title"])}</h3>
         <p>{escape(card["what"])}</p>
         <ul class="chips">{_chips(card["chips"], metrics)}</ul>
-        <div class="actions">{_links(card["links"])}</div>
+        <div class="actions">{_links(card["links"], card["title"])}</div>
       </div>
     </article>"""
 
@@ -79,7 +87,8 @@ def _more(card: dict, metrics: dict) -> str:
 def _experience(item: dict) -> str:
     where = f' · {escape(item["where"])}' if item["where"] else ""
     when = f'<span class="when">{escape(item["when"])}</span>' if item["when"] else ""
-    return f"<li><span>{escape(item['role'])}{where}</span>{when}</li>"
+    detail = f'<span class="detail">{escape(item["detail"])}</span>' if item.get("detail") else ""
+    return f"<li><span>{escape(item['role'])}{where}</span>{when}{detail}</li>"
 
 
 def render(content: dict, metrics: dict) -> str:
@@ -94,9 +103,12 @@ def render(content: dict, metrics: dict) -> str:
             "Email": content["links"]["email"],
         }
     )
-    featured = "".join(_featured(c, metrics) for c in content["featured"])
+    featured = "".join(
+        _featured(c, metrics, first=i == 0) for i, c in enumerate(content["featured"])
+    )
     more = "".join(_more(c, metrics) for c in content["more"])
     experience = "".join(_experience(e) for e in content["experience"])
+    education = "".join(_experience(e) for e in content["education"])
     honors = "".join(f"<li>{escape(h)}</li>" for h in content["honors"])
     skills = "".join(f'<li class="topic">{escape(s)}</li>' for s in content["skills"])
     return f"""<!doctype html>
@@ -131,6 +143,7 @@ def render(content: dict, metrics: dict) -> str:
 <main class="wrap">
   <section aria-labelledby="featured">
     <h2 id="featured">Actuarial projects</h2>
+    <p class="note">{escape(content["disclosure"])}</p>
     <div class="grid one">{featured}
     </div>
   </section>
@@ -139,21 +152,28 @@ def render(content: dict, metrics: dict) -> str:
     <div class="grid three">{more}
     </div>
   </section>
-  <section class="columns">
-    <div>
-      <h2>Experience</h2>
+  <div class="columns">
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
       <ul class="list">{experience}</ul>
-      <h2>Honors</h2>
-      <ul class="list">{honors}</ul>
-    </div>
+    </section>
     <div>
-      <h2>{escape(content["skills_title"])}</h2>
-      <ul class="topics">{skills}</ul>
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <ul class="list">{education}</ul>
+      </section>
+      <section aria-labelledby="honors">
+        <h2 id="honors">Honors</h2>
+        <ul class="list">{honors}</ul>
+      </section>
+      <section aria-labelledby="tools">
+        <h2 id="tools">{escape(content["skills_title"])}</h2>
+        <ul class="topics">{skills}</ul>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 <footer class="wrap">
-  <p>{escape(content["disclosure"])}</p>
   <p><a href="https://github.com/nguyenmaudung/nguyenmaudung.github.io">Source of this page</a></p>
 </footer>
 </body>

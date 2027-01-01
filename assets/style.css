@@ -59,7 +59,7 @@ h2 { margin: 3rem 0 1.25rem; font-size: 1.45rem; color: var(--brand); }
 h3 { margin: 0.1rem 0 0.4rem; font-size: 1.2rem; line-height: 1.35; }
 
 .grid { display: grid; gap: 1.5rem; }
-.grid.three { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.grid.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 
 .card {
   background: var(--surface);
@@ -101,21 +101,27 @@ h3 { margin: 0.1rem 0 0.4rem; font-size: 1.2rem; line-height: 1.35; }
   color: var(--muted);
 }
 
+.note { color: var(--muted); font-size: 0.95rem; max-width: 75ch; margin: -0.6rem 0 1.25rem; }
+
 .btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 0.4rem 0.9rem;
+  padding: 0.35rem 0.9rem;
   color: var(--brand);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.92rem;
 }
 .btn:hover { border-color: var(--brand); }
-.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.btn:focus-visible, footer a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hero .btn:focus-visible { outline-color: #ffffff; }
 
-.columns { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.columns { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.detail { flex-basis: 100%; color: var(--muted); font-size: 0.9rem; }
 .when { color: var(--muted); white-space: nowrap; }
 
 footer { color: var(--muted); font-size: 0.9rem; padding: 3rem 0; }
