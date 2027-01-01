@@ -44,6 +44,28 @@
       </div>
     </article>
     <article class="card featured">
+      <div class="shot"><img src="assets/img/pricing.jpg" width="1000" height="720" loading="lazy" alt="Lorenz curves showing how well the GLM and gradient boosting separate low and high risk policies"></div>
+      <div class="body">
+        <p class="question">What should a car insurance policy cost in claims, per year?</p>
+        <h3>Motor insurance pricing: pure premium models</h3>
+        <p>Fits claim frequency and severity GLMs and a Tweedie GLM on French motor liability policies, compares them with gradient boosting on held-out policies, and shows where all of them miss the large losses.</p>
+        <ul class="chips"><li class="chip">678,013 policies</li><li class="chip">Gini 0.315 GLM, 0.351 boosting</li><li class="chip">predicted/actual 0.994 capped, 0.75 with large losses</li></ul>
+        <ul class="topics"><li class="topic">GLM pricing</li><li class="topic">Tweedie</li><li class="topic">Model validation</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung-motor-pricing.streamlit.app/" aria-label="Live app: Motor insurance pricing: pure premium models">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/auto-claims-pure-premium-glm-tweedie" aria-label="Code: Motor insurance pricing: pure premium models">Code</a></div>
+      </div>
+    </article>
+    <article class="card featured">
+      <div class="shot"><img src="assets/img/reserving.jpg" width="1000" height="720" loading="lazy" alt="Run-off triangle of commercial auto paid loss ratios by accident year and year of development"></div>
+      <div class="body">
+        <p class="question">How much was still owed at the end of 2007, and who was right?</p>
+        <h3>Loss reserving: did the 2007 reserves hold up?</h3>
+        <p>Loads U.S. Schedule P filings into a DuckDB warehouse, estimates unpaid claims with chain ladder, Mack, Bornhuetter-Ferguson and bootstrap using only what was known in 2007, then scores the estimates against what was paid later.</p>
+        <ul class="chips"><li class="chip">18 segments, 10,000 bootstrap draws</li><li class="chip">chain ladder vs actual: -12.0% commercial auto</li><li class="chip">-0.4% private auto, -4.9% workers&#x27; comp</li></ul>
+        <ul class="topics"><li class="topic">Chain ladder</li><li class="topic">SQL and DuckDB</li><li class="topic">Backtesting</li></ul>
+        <div class="actions"><a class="btn" href="https://nguyenmaudung-loss-reserving.streamlit.app/" aria-label="Live app: Loss reserving: did the 2007 reserves hold up?">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/schedule-p-loss-reserving-warehouse" aria-label="Code: Loss reserving: did the 2007 reserves hold up?">Code</a></div>
+      </div>
+    </article>
+    <article class="card featured">
       <div class="shot"><img src="assets/img/risk.jpg" width="1000" height="720" loading="lazy" alt="Line chart of ruin probability against starting surplus under four reinsurance programmes"></div>
       <div class="body">
         <p class="question">How much capital does an auto insurer need, and what does reinsurance buy?</p>
@@ -75,7 +97,7 @@
       <div class="body">
         <h3>FinHub Tracker</h3>
         <p>Plans U.S. college costs from abroad and stress-tests the funding plan on simulated markets.</p>
-        <ul class="chips"><li class="chip">1,200 market paths</li><li class="chip">33-40% extra saving for 90% confidence</li></ul>
+        <ul class="chips"><li class="chip">1,200 market paths</li><li class="chip">32-40% extra saving for 90% confidence</li></ul>
         <div class="actions"><a class="btn" href="https://nguyenmaudung.github.io/finhub-tracker/" aria-label="Live app: FinHub Tracker">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/finhub-tracker" aria-label="Code: FinHub Tracker">Code</a><a class="btn" href="https://github.com/nguyenmaudung/finhub-tracker/blob/main/DERIVATION.md" aria-label="Derivation: FinHub Tracker">Derivation</a><a class="btn" href="https://github.com/nguyenmaudung/finhub-tracker/blob/main/POSTMORTEM.md" aria-label="Model risk log: FinHub Tracker">Model risk log</a></div>
       </div>
     </article>

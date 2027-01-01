@@ -36,6 +36,40 @@
       }
     },
     {
+      "key": "pricing",
+      "title": "Motor insurance pricing: pure premium models",
+      "question": "What should a car insurance policy cost in claims, per year?",
+      "what": "Fits claim frequency and severity GLMs and a Tweedie GLM on French motor liability policies, compares them with gradient boosting on held-out policies, and shows where all of them miss the large losses.",
+      "alt": "Lorenz curves showing how well the GLM and gradient boosting separate low and high risk policies",
+      "chips": [
+        "{pricing.policies} policies",
+        "Gini {pricing.gini_glm} GLM, {pricing.gini_boost} boosting",
+        "predicted/actual {pricing.capped_pa_glm} capped, {pricing.loaded_gross_pa_glm} with large losses"
+      ],
+      "topics": [
+        "GLM pricing",
+        "Tweedie",
+        "Model validation"
+      ]
+    },
+    {
+      "key": "reserving",
+      "title": "Loss reserving: did the 2007 reserves hold up?",
+      "question": "How much was still owed at the end of 2007, and who was right?",
+      "what": "Loads U.S. Schedule P filings into a DuckDB warehouse, estimates unpaid claims with chain ladder, Mack, Bornhuetter-Ferguson and bootstrap using only what was known in 2007, then scores the estimates against what was paid later.",
+      "alt": "Run-off triangle of commercial auto paid loss ratios by accident year and year of development",
+      "chips": [
+        "{reserving.segments} segments, {reserving.simulations} bootstrap draws",
+        "chain ladder vs actual: {reserving.comauto_error_pct}% commercial auto",
+        "{reserving.ppauto_error_pct}% private auto, {reserving.wkcomp_error_pct}% workers' comp"
+      ],
+      "topics": [
+        "Chain ladder",
+        "SQL and DuckDB",
+        "Backtesting"
+      ]
+    },
+    {
       "key": "risk",
       "title": "Collective risk, reinsurance and ruin",
       "question": "How much capital does an auto insurer need, and what does reinsurance buy?",

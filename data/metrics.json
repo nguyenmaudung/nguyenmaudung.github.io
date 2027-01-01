@@ -11,9 +11,9 @@
         "payback_year": 9,
         "e65_cohort": 19.35,
         "e65_static": 18.2,
-        "backtest_rmse_model": 0.122,
-        "backtest_rmse_flat": 0.088,
-        "longevity_floor_pct": 1.09
+        "backtest_rmse_model": 0.114,
+        "backtest_rmse_flat": 0.083,
+        "longevity_floor_pct": 1.23
       }
     },
     "risk": {
@@ -48,8 +48,30 @@
       "live": "https://nguyenmaudung.github.io/finhub-tracker/",
       "metrics": {
         "paths": 1200,
-        "loading_low_pct": 33,
+        "loading_low_pct": 32,
         "loading_high_pct": 40
+      }
+    },
+    "pricing": {
+      "repo": "https://github.com/nguyenmaudung/auto-claims-pure-premium-glm-tweedie",
+      "live": "https://nguyenmaudung-motor-pricing.streamlit.app/",
+      "metrics": {
+        "policies": 678013,
+        "gini_glm": 0.315,
+        "gini_boost": 0.351,
+        "capped_pa_glm": 0.994,
+        "loaded_gross_pa_glm": 0.75
+      }
+    },
+    "reserving": {
+      "repo": "https://github.com/nguyenmaudung/schedule-p-loss-reserving-warehouse",
+      "live": "https://nguyenmaudung-loss-reserving.streamlit.app/",
+      "metrics": {
+        "segments": 18,
+        "simulations": 10000,
+        "comauto_error_pct": -12.0,
+        "ppauto_error_pct": -0.4,
+        "wkcomp_error_pct": -4.9
       }
     }
   }
