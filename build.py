@@ -40,7 +40,7 @@ def _shot(key: str, title: str, url: str) -> str:
         return ""
     return (
         f'<a class="shot" href="{escape(url)}"><img src="{image}" loading="lazy" '
-        f'alt="Screenshot of {escape(title)}"></a>'
+        f'alt="Chart for {escape(title)}"></a>'
     )
 
 

@@ -75,8 +75,8 @@ h3 { margin: 0.1rem 0 0.4rem; font-size: 1.2rem; line-height: 1.35; }
 .card .actions { margin-top: auto; padding-top: 0.5rem; }
 .question { font-weight: 600; color: var(--brand-2) !important; }
 
-.shot { display: block; background: var(--line); }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.shot { display: flex; align-items: center; background: linear-gradient(60deg, #122b47, #1f4e79 55%, #0f7c8c); }
+.shot img { display: block; width: 100%; height: auto; }
 
 @media (min-width: 860px) {
   .card.featured { flex-direction: row; }
