@@ -92,7 +92,7 @@
     {
       "key": "brailleguard",
       "title": "BrailleGuard AI",
-      "what": "Braille quality check for medicine packaging. My idea; I led a team of three. An MVP with a simulated inference engine: unreadable photos go to human review.",
+      "what": "A prototype for checking the braille on medicine boxes. My idea; I led a team of three. MVP with simulated inference: there is no trained model yet, and uploaded photos are never passed automatically.",
       "chips": [
         "AI-JAM US 2026: 9th of 840 entries",
         "Silver Award, Healthcare"
