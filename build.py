@@ -224,7 +224,7 @@ def render(content: dict, metrics: dict) -> str:
         '<a href="#projects">Projects</a><a href="#experience">Experience</a>'
         '<a href="#contact">Contact</a>'
     )
-    return f"""{_head(title, content["headline"], "", "assets/og.png", "")}
+    return f"""{_head(title, content["headline"], "", "assets/og.jpg", "")}
 <body>
 <a class="skip" href="#projects">Skip to the projects</a>
 <header class="top">
