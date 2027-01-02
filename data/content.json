@@ -1,10 +1,10 @@
 {
   "name": "Nguyen Mau Dung",
   "nickname": "Daniel",
-  "headline": "Aspiring actuary · high school senior, class of 2027",
-  "summary": "I am a senior in Ho Chi Minh City applying to study actuarial science and data analytics in the U.S. from Fall 2027. I like turning uncertain money questions into models that can be checked.",
+  "headline": "High school senior in Ho Chi Minh City, working toward a career as an actuary",
+  "summary": "I am applying to study actuarial science and data analytics in the U.S. from Fall 2027. I like turning uncertain money questions into models that can be checked.",
   "badges": [
-    "SOA Exam P passed, Nov 2026 (preliminary)",
+    "Passed SOA Exam P, November 2026 (preliminary result)",
     "Preparing for SOA Exam FM"
   ],
   "links": {
@@ -16,139 +16,133 @@
   "featured": [
     {
       "key": "life",
-      "title": "Life mortality, reserves and profit testing",
-      "question": "What does a 20-year term policy earn, and how much can longevity cost?",
-      "what": "Projects U.S. death rates with the Lee-Carter method, prices a 20-year term policy, builds its reserves and profit test, and estimates longevity risk for annuities. It reports the backtest the model failed.",
-      "alt": "Bar chart of expected profit by policy year for a 20-year term policy",
-      "chips": [
-        "{life.tables} life tables",
-        "{life.margin_pct}% profit margin",
-        "{life.irr_pct}% IRR",
-        "payback in year {life.payback_year}"
+      "name": "Life mortality and profit testing",
+      "ground": "#0b0b0b",
+      "ink": "#ffffff",
+      "layout": "right",
+      "finding": "The mortality forecast lost to assuming no change",
+      "what": "A Lee-Carter model projects U.S. death rates, then prices a 20-year term policy, sets its reserves and tests its profit. On the years held back for testing, simply assuming no improvement did better: an error of {life.backtest_rmse_flat} against {life.backtest_rmse_model}.",
+      "facts": [
+        "Base case: {life.margin_pct}% margin, {life.irr_pct}% IRR, payback in year {life.payback_year}",
+        "The same profit test as an Excel workbook with live formulas",
+        "{life.tables} U.S. life tables, 1997 to 2023"
       ],
-      "topics": [
-        "Life contingencies",
-        "Mortality projection",
-        "Profit testing"
-      ],
+      "alt": "One line per year showing deaths by age for U.S. men; the peak moves to older ages over time and 2021 is marked in red",
+      "caption": "Deaths by age in the U.S. life tables for men, 1997 at the back and 2023 in front. Red is 2021.",
       "links": {
         "Excel workbook": "https://github.com/nguyenmaudung/life-mortality-profit-testing/blob/main/reports/profit_test.xlsx"
       }
     },
     {
       "key": "pricing",
-      "title": "Motor insurance pricing: pure premium models",
-      "question": "What should a car insurance policy cost in claims, per year?",
-      "what": "Fits claim frequency and severity GLMs and a Tweedie GLM on French motor liability policies, compares them with gradient boosting on held-out policies, and shows where all of them miss the large losses.",
-      "alt": "Lorenz curves showing how well the GLM and gradient boosting separate low and high risk policies",
-      "chips": [
-        "{pricing.policies} policies",
-        "Gini {pricing.gini_glm} GLM, {pricing.gini_boost} boosting",
-        "predicted/actual {pricing.capped_pa_glm} capped, {pricing.loaded_gross_pa_glm} of all losses even with loading"
+      "name": "Motor insurance pricing",
+      "ground": "#ffcc00",
+      "ink": "#111111",
+      "layout": "left",
+      "finding": "No model saw the biggest claims coming",
+      "what": "Claim frequency and severity GLMs, a Tweedie GLM and gradient boosting price {pricing.policies} French motor policies. Boosting ranks drivers best. Yet even with a loading for large claims, the GLM collects only {pricing.loaded_gross_pa_glm} of what the test policies cost.",
+      "facts": [
+        "Ranking of risk (Gini): {pricing.gini_glm} for the GLM, {pricing.gini_boost} for boosting",
+        "Without the large claims, predicted over actual is {pricing.capped_pa_glm}",
+        "A quote simulator shows how each rating factor moves the price"
       ],
-      "topics": [
-        "GLM pricing",
-        "Tweedie",
-        "Model validation"
-      ]
+      "alt": "Scatter of policies by driver age and bonus-malus level, larger dots for higher predicted cost",
+      "caption": "A sample of 20,000 policies. Driver's age runs across, the bonus-malus level runs up, and bigger dots cost more."
     },
     {
       "key": "reserving",
-      "title": "Loss reserving: did the 2007 reserves hold up?",
-      "question": "How much was still owed at the end of 2007, and who was right?",
-      "what": "Loads U.S. Schedule P filings into a DuckDB warehouse, estimates unpaid claims with chain ladder, Mack, Bornhuetter-Ferguson and bootstrap using only what was known in 2007, then scores the estimates against what was paid later.",
-      "alt": "Run-off triangle of commercial auto paid loss ratios by accident year and year of development",
-      "chips": [
-        "{reserving.segments} segments, {reserving.simulations} bootstrap draws",
-        "chain ladder vs actual: {reserving.comauto_error_pct}% commercial auto",
-        "{reserving.ppauto_error_pct}% private auto, {reserving.wkcomp_error_pct}% workers' comp"
+      "name": "Loss reserving on Schedule P",
+      "ground": "#eef5ea",
+      "ink": "#163726",
+      "layout": "top",
+      "finding": "A 2007 estimate for commercial auto came out {reserving.comauto_error_pct:abs}% short",
+      "what": "U.S. insurers' Schedule P filings sit in a DuckDB warehouse. Chain ladder, Mack, Bornhuetter-Ferguson and bootstrap estimates use only what was known at the end of 2007. Ten years of later payments then mark the work.",
+      "facts": [
+        "Chain ladder on private auto: {reserving.ppauto_error_pct}%. Workers' compensation: {reserving.wkcomp_error_pct}%",
+        "{reserving.segments} segments and {reserving.simulations} bootstrap draws for the larger ones",
+        "Data checks found years with almost no reported premium and screen them out"
       ],
-      "topics": [
-        "Chain ladder",
-        "SQL and DuckDB",
-        "Backtesting"
-      ]
+      "alt": "Ledger of cumulative paid claims by accident year and months of development, with the latest known values in red and the unknown ones as question marks",
+      "caption": "Cumulative paid claims, commercial auto, in thousands of dollars. Red is the last figure known at the end of 2007; the question marks are what had to be estimated."
     },
     {
       "key": "risk",
-      "title": "Collective risk, reinsurance and ruin",
-      "question": "How much capital does an auto insurer need, and what does reinsurance buy?",
-      "what": "Models a year of auto claims with very large outliers, combines claim count and size three ways (FFT, Panjer recursion, simulation), and tests how quota share, excess-of-loss and stop-loss reinsurance change capital and the chance of ruin.",
-      "alt": "Line chart of ruin probability against starting surplus under four reinsurance programmes",
-      "chips": [
-        "{risk.claims} French motor claim amounts",
-        "heavy tail (GPD shape {risk.tail_index})",
-        "99.5% one-year capital: EUR {risk.capital_gross_meur}M",
-        "EUR {risk.capital_xl100_meur}M with cover above EUR 100K per claim"
+      "name": "Collective risk, reinsurance and ruin",
+      "ground": "#ffffff",
+      "ink": "#1b1b1b",
+      "layout": "bottom",
+      "finding": "One claim cost more than the {risk.small_claims_matched} smallest combined",
+      "what": "So an insurer's capital depends on how you model the tail. This project combines claim counts with {risk.claims} real claim sizes and asks what reinsurance buys. Cover above EUR 100,000 per claim cuts one-year capital from EUR {risk.capital_gross_meur}M to EUR {risk.capital_xl100_meur}M, under a stated cap on any single claim.",
+      "facts": [
+        "Total loss worked out by FFT, Panjer recursion and simulation as cross-checks",
+        "Bounds on the chance of ruin, and the retention that lowers it most",
+        "The tail fit is tested, and a rejected one is shown beside the one used"
       ],
-      "topics": [
-        "Aggregate loss models",
-        "Reinsurance",
-        "Ruin theory"
-      ]
+      "alt": "Every motor claim as a dot on a log scale from ten euros to four million, with one claim far to the right",
+      "caption": "Every paid claim is one dot, on a log scale. The cloud is thickest near EUR 1,200; the largest claim stands alone."
     },
     {
       "key": "alm",
-      "title": "Treasury yield curve and asset-liability management",
-      "question": "How do you protect a long liability when the whole curve moves?",
-      "what": "Builds daily U.S. Treasury yield curves, protects a long liability against rate moves with two immunization methods and exact cash-flow matching, and stress-tests the gap. A question panel answers only from the computed numbers.",
-      "alt": "Line chart of three U.S. Treasury par yield curves, including the most inverted one",
-      "chips": [
-        "{alm.curve_days} daily curves",
-        "${alm.liability_pv_musd}M liability",
-        "rates down 2 points: ${alm.down200_unimmunized_musd:abs}M lost unhedged, ${alm.down200_matched_kusd}K gained with key-rate matching"
+      "name": "Treasury curves and asset-liability management",
+      "ground": "#16335b",
+      "ink": "#ffffff",
+      "layout": "right",
+      "finding": "Rates fall two points and an unhedged plan loses ${alm.down200_unimmunized_musd:abs}M",
+      "what": "Daily Treasury curves value a ${alm.liability_pv_musd}M long-dated liability. Two immunization methods and an exact cash-flow match protect it, and stress tests show what each one leaves open. With durations matched along the curve, the same fall leaves a small gain of ${alm.down200_matched_kusd}K.",
+      "facts": [
+        "{alm.curve_days} trading days of yield curves, built from official par yields",
+        "Steeper, flatter and humped curves tested as well as parallel moves",
+        "A question panel that answers only from the computed numbers"
       ],
-      "topics": [
-        "Exam FM",
-        "Immunization",
-        "Key rate durations"
-      ]
+      "alt": "Path of the two-year against the ten-year Treasury yield from 2022 to 2026, orange where the curve is inverted",
+      "caption": "The 2-year yield against the 10-year, one step per trading day. Orange marks the inverted curve."
     }
   ],
   "more": [
     {
       "key": "finhub",
-      "title": "FinHub Tracker",
-      "what": "Plans U.S. college costs from abroad and stress-tests the funding plan on simulated markets.",
-      "alt": "Bar chart of monthly saving needed on average and at 90% confidence",
-      "chips": [
-        "{finhub.paths} market paths",
-        "{finhub.loading_low_pct}-{finhub.loading_high_pct}% extra saving for 90% confidence"
-      ],
+      "question": "How much should a family abroad save each month for college in the U.S.?",
+      "what": "Plans U.S. college costs from abroad and stress-tests the fund on {finhub.paths} simulated markets. Being 90% sure takes {finhub.loading_low_pct} to {finhub.loading_high_pct}% more saving a month.",
+      "alt": "A receipt listing the monthly saving needed for two kinds of U.S. college, on average and to be 90% sure",
       "links": {
         "Live app": "https://nguyenmaudung.github.io/finhub-tracker/",
         "Code": "https://github.com/nguyenmaudung/finhub-tracker",
         "Derivation": "https://github.com/nguyenmaudung/finhub-tracker/blob/main/DERIVATION.md",
         "Model risk log": "https://github.com/nguyenmaudung/finhub-tracker/blob/main/POSTMORTEM.md"
-      }
+      },
+      "name": "FinHub Tracker",
+      "ground": "#ff8d7a",
+      "ink": "#161616",
+      "finding": "A college fund built for the average case falls short more than half the time"
     },
     {
       "key": "mathforge",
-      "title": "MathForge",
-      "what": "SAT and AP math practice around a diagnose, practice and review loop, with worked solutions and a Digital-SAT-style mock test.",
-      "alt": "Drawing of a curve with its tangent line",
-      "chips": [
-        "Skill estimates borrow from credibility theory"
-      ],
+      "question": "Which SAT or AP math skills should a student practice next?",
+      "what": "SAT and AP math: a short diagnosis, practice on the weak skills, review at the right time, with worked solutions. Skill estimates borrow from actuarial credibility theory.",
+      "alt": "Hand-drawn curve and tangent line on graph paper",
       "links": {
         "Live app": "https://mathforge-blush.vercel.app",
         "Code": "https://github.com/nguyenmaudung/mathforge",
         "Method": "https://mathforge-blush.vercel.app/method"
-      }
+      },
+      "name": "MathForge",
+      "ground": "#fbfdff",
+      "ink": "#14245c",
+      "finding": "Practice that finds the gap first"
     },
     {
       "key": "brailleguard",
-      "title": "BrailleGuard AI",
-      "what": "A prototype for checking the braille on medicine boxes. My idea; I led a team of three. MVP with simulated inference: there is no trained model yet, and uploaded photos are never passed automatically.",
-      "alt": "Built-in example: a synthetic medicine label with three braille cells marked as defects",
-      "chips": [
-        "AI-JAM US 2026: 9th of 840 entries",
-        "Silver Award, Healthcare"
-      ],
+      "question": "How could a prototype flag braille defects on medicine boxes?",
+      "what": "A prototype for checking the braille on medicine boxes: 9th of 840 entries and a Silver Award (Healthcare) at AI-JAM US 2026. My idea; I led a team of three. The inference is simulated, there is no trained model yet, and uploaded photos always go to a person.",
+      "alt": "The word paracetamol in embossed braille with one missing dot circled",
       "links": {
         "Live app": "https://nguyenmaudung-brailleguard.streamlit.app",
         "Code": "https://github.com/nguyenmaudung/braille-ai-jam-2026"
-      }
+      },
+      "name": "BrailleGuard AI",
+      "ground": "#eceae5",
+      "ink": "#1f1f1f",
+      "finding": "One missing dot can change the medicine"
     }
   ],
   "experience": [
@@ -199,5 +193,9 @@
     "React",
     "Next.js",
     "Git and CI"
-  ]
+  ],
+  "hero": {
+    "alt": "Heat map of U.S. Treasury yields by day and maturity, blue when low and red when high",
+    "caption": "U.S. Treasury yields on every trading day from 2022 to 2026. One-month rates at the bottom, thirty-year at the top; blue is low, red is high."
+  }
 }

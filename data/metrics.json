@@ -22,6 +22,7 @@
       "browser": "https://nguyenmaudung.github.io/collective-risk-ruin-lab/",
       "metrics": {
         "claims": 26444,
+        "small_claims_matched": 8800,
         "tail_index": 0.94,
         "capital_gross_meur": 9.4,
         "capital_xl100_meur": 0.5
@@ -58,7 +59,7 @@
       "metrics": {
         "policies": 678013,
         "gini_glm": 0.315,
-        "gini_boost": 0.351,
+        "gini_boost": 0.356,
         "capped_pa_glm": 0.994,
         "loaded_gross_pa_glm": 0.75
       }
