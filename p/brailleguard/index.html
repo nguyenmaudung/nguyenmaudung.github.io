@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BrailleGuard AI by Nguyen Mau Dung</title>
-<meta name="description" content="One missing dot can change the medicine.">
+<meta name="description" content="In clear photos, every changed dot was caught or sent to a person.">
 <meta property="og:title" content="BrailleGuard AI by Nguyen Mau Dung">
-<meta property="og:description" content="One missing dot can change the medicine.">
+<meta property="og:description" content="In clear photos, every changed dot was caught or sent to a person.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nguyenmaudung.github.io/p/brailleguard/">
 <meta property="og:image" content="https://nguyenmaudung.github.io/assets/covers/brailleguard.jpg">
@@ -16,7 +16,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -25,21 +25,25 @@
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
 <main>
+<figure class="banner"><img src="../../assets/photos/brailleguard.jpg" width="1344" height="756" alt="Page of embossed braille in side light, photographed from a real book" style="object-position:18% 50%"></figure>
 <article class="band right" id="brailleguard" style="--ground:#eceae5;--ink:#1f1f1f">
   <div class="words">
     <p class="name">BrailleGuard AI</p>
-    <h1>One missing dot can change the medicine</h1>
-    <p>A prototype for checking the braille on medicine boxes: 9th of 840 entries and a Silver Award (Healthcare) at AI-JAM US 2026. My idea; I led a team of three. The inference is simulated, there is no trained model yet, and uploaded photos always go to a person.</p>
-    
+    <h1>In clear photos, every changed dot was caught or sent to a person</h1>
+    <p>It began as a prototype for checking the braille on medicine boxes: 9th of 840 entries and a Silver Award (Healthcare) at AI-JAM US 2026. My idea; I led a team of three. It now reads real photos with a small random forest. On 28 unseen book pages it read 93.9% of 4,971 cells exactly and missed 0 of 754 one-dot changes, or 2 when the light was uneven. It has only been tested on book pages, not on medicine boxes, and every upload still goes to a person.</p>
+    <ul class="facts"><li>Whole book folders kept for testing, so no page is seen twice</li><li>False alarms on 2.8% of the unchanged lines</li><li>Photos from the Angelina Braille Images Dataset (Ilya Ovodov, CC BY 4.0)</li></ul>
     <p class="links"><a class="go" href="https://nguyenmaudung-brailleguard.streamlit.app/" aria-label="Open the app: BrailleGuard AI">Open the app</a><a href="https://github.com/nguyenmaudung/braille-ai-jam-2026" aria-label="Code: BrailleGuard AI">Code</a></p>
   </div>
-  <figure><img src="../../assets/fig/brailleguard.jpg" width="900" height="900" alt="The word paracetamol in embossed braille with one missing dot circled"></figure>
+  <figure><img src="../../assets/fig/brailleguard.jpg" width="900" height="900" loading="lazy" alt="Real braille page with a yellow ring around every dot the model found and a dashed box around one word it declined to read"><figcaption>A page the model had not seen. Rings mark the dots it found; the dashed box is a word it declined. Words of one or two cells are skipped, and the loose dots come from the back of the page.</figcaption></figure>
 </article>
 <section class="intro">
   <h2>How it was built</h2>
-  <p>How these were built: with AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.</p>
+  <p>With AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.</p>
 </section>
 </main>
-<footer><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></footer>
+<footer>
+  <p><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></p>
+  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data.</p>
+</footer>
 </body>
 </html>

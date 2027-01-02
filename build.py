@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://nguyenmaudung.github.io/"
-TOKEN = re.compile(r"\{([a-z]+)\.([a-z0-9_]+)(:abs)?\}")
+TOKEN = re.compile(r"\{([a-z][a-z0-9_]*)\.([a-z0-9_]+)(:abs)?\}")
 SIZES = {
     "life": (1200, 900),
     "pricing": (1200, 800),
@@ -19,6 +19,12 @@ SIZES = {
     "alm": (1100, 900),
 }
 SQUARE = (900, 900)
+PHOTO_SIZE = (1344, 756)
+OG_SIZE = (1200, 627)
+RHYTHM = ("wide", "major", "minor", "minor", "major")
+DATASET_URL = "https://github.com/IlyaOvodov/AngelinaDataset"
+LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
+REPO_URL = "https://github.com/nguyenmaudung/nguyenmaudung.github.io"
 
 
 def fill(text: str, metrics: dict) -> str:
@@ -33,19 +39,32 @@ def fill(text: str, metrics: dict) -> str:
     return TOKEN.sub(value, text)
 
 
+def plate_slots(count: int) -> list[str]:
+    """Assign 12-column magazine widths: full, 7+5, 5+7, repeating without orphans."""
+    slots = [RHYTHM[i % len(RHYTHM)] for i in range(count)]
+    if count and count % len(RHYTHM) in (2, 4):
+        slots[-1] = "wide"
+    return slots
+
+
 def _text(text: str, metrics: dict) -> str:
     return escape(fill(text, metrics))
 
 
-def _links(card: dict, metrics: dict, page: str = "") -> str:
+def _project_urls(card: dict, metrics: dict) -> tuple[str | None, str | None]:
+    project = metrics["projects"].get(card["key"], {})
+    fallback = card.get("links", {})
+    live = project.get("live") or fallback.get("Live app")
+    code = project.get("repo") or fallback.get("Code")
+    return live, code
+
+
+def _links(card: dict, metrics: dict) -> str:
     """The app first and as a button; everything else as plain links."""
     project = metrics["projects"].get(card["key"], {})
-    links = {"Open the app": project.get("live"), "Code": project.get("repo")}
-    links |= {"Runs without a server": project.get("browser")}
+    live, code = _project_urls(card, metrics)
+    links = {"Open the app": live, "Code": code, "Runs without a server": project.get("browser")}
     extra = {k: v for k, v in card.get("links", {}).items() if k not in ("Live app", "Code")}
-    fallback = card.get("links", {})
-    links["Open the app"] = links["Open the app"] or fallback.get("Live app")
-    links["Code"] = links["Code"] or fallback.get("Code")
     links |= extra
     out = []
     for label, url in links.items():
@@ -58,53 +77,108 @@ def _links(card: dict, metrics: dict, page: str = "") -> str:
     return f'<p class="links">{"".join(out)}</p>'
 
 
-def _figure(card: dict, base: str, eager: bool = False) -> str:
-    width, height = SIZES.get(card["key"], SQUARE)
+def _plate_links(card: dict, metrics: dict) -> str:
+    """Plain Open and Code links under a home-page plate."""
+    live, code = _project_urls(card, metrics)
+    out = []
+    for label, url in (("Open", live), ("Code", code)):
+        if url:
+            name = f"{label}: {card['name']}"
+            out.append(f'<a href="{escape(url)}" aria-label="{escape(name)}">{label}</a>')
+    return f'<p class="plate-links">{"".join(out)}</p>'
+
+
+def _photo(card: dict, base: str, eager: bool = False) -> str:
+    photo = card["photo"]
+    width, height = PHOTO_SIZE
     lazy = "" if eager else ' loading="lazy"'
-    caption = f'<figcaption>{escape(card["caption"])}</figcaption>' if "caption" in card else ""
+    focus = escape(photo.get("focus", "50% 50%"))
+    return (
+        f'<img src="{base}assets/photos/{card["key"]}.jpg" width="{width}" height="{height}"'
+        f'{lazy} alt="{escape(photo["alt"])}" style="object-position:{focus}">'
+    )
+
+
+def _plate(card: dict, metrics: dict, slot: str = "", eager: bool = False) -> str:
+    cls = f"plate {slot}".strip()
+    href = f"p/{card['key']}/"
+    return f"""
+<article class="{cls}" id="{card["key"]}">
+  <div class="plate-head">
+    <figure class="frame">{_photo(card, "", eager)}</figure>
+    <p class="name">{escape(card["name"])}</p>
+    <h3><a href="{href}">{_text(card["finding"], metrics)}</a></h3>
+  </div>
+  <p class="line">{_text(card["line"], metrics)}</p>
+  {_plate_links(card, metrics)}
+</article>"""
+
+
+def _figure(card: dict, base: str, root: Path, eager: bool = False) -> str:
+    fig_path = root / "assets" / "fig" / f"{card['key']}.jpg"
+    if not card.get("alt") or not fig_path.is_file():
+        return ""
+    width, height = card.get("fig_size") or SIZES.get(card["key"], SQUARE)
+    lazy = "" if eager else ' loading="lazy"'
+    caption = f"<figcaption>{escape(card['caption'])}</figcaption>" if "caption" in card else ""
     return (
         f'<figure><img src="{base}assets/fig/{card["key"]}.jpg" width="{width}" height="{height}"'
         f'{lazy} alt="{escape(card["alt"])}">{caption}</figure>'
     )
 
 
-def _band(card: dict, metrics: dict, base: str = "", tag: str = "h3", eager: bool = False) -> str:
+def _band(
+    card: dict,
+    metrics: dict,
+    base: str = "",
+    tag: str = "h3",
+    eager: bool = False,
+    root: Path = ROOT,
+) -> str:
     facts = "".join(f"<li>{_text(f, metrics)}</li>" for f in card.get("facts", []))
     facts = f'<ul class="facts">{facts}</ul>' if facts else ""
     style = f"--ground:{card['ground']};--ink:{card['ink']}"
+    fig = _figure(card, base, root, eager)
+    layout = card.get("layout", "right") if fig else "solo"
+    fig_block = f"\n  {fig}" if fig else ""
     return f"""
-<article class="band {card.get("layout", "right")}" id="{card["key"]}" style="{style}">
+<article class="band {layout}" id="{card["key"]}" style="{style}">
   <div class="words">
     <p class="name">{escape(card["name"])}</p>
     <{tag}>{_text(card["finding"], metrics)}</{tag}>
     <p>{_text(card["what"], metrics)}</p>
     {facts}
     {_links(card, metrics)}
-  </div>
-  {_figure(card, base, eager)}
-</article>"""
-
-
-def _small(card: dict, metrics: dict) -> str:
-    style = f"--ground:{card['ground']};--ink:{card['ink']}"
-    return f"""
-<article class="small" id="{card["key"]}" style="{style}">
-  {_figure(card, "")}
-  <p class="name">{escape(card["name"])}</p>
-  <h3>{_text(card["finding"], metrics)}</h3>
-  <p>{_text(card["what"], metrics)}</p>
-  {_links(card, metrics)}
+  </div>{fig_block}
 </article>"""
 
 
 def _row(item: dict) -> str:
     title = " · ".join(x for x in (item["role"], item["where"]) if x)
     detail = f"<p>{escape(item['detail'])}</p>" if item.get("detail") else ""
-    return f'<li><h3>{escape(title)}</h3><span>{escape(item["when"])}</span>{detail}</li>'
+    return f"<li><h3>{escape(title)}</h3><span>{escape(item['when'])}</span>{detail}</li>"
 
 
-def _head(title: str, description: str, url: str, image: str, base: str) -> str:
-    fonts = "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap"
+def _photo_note() -> str:
+    return (
+        "Photographs were generated with Gemini (Nano Banana) and show no real place. "
+        "The braille photograph is real: "
+        f'<a href="{DATASET_URL}">Angelina Braille Images Dataset</a>, Ilya Ovodov, '
+        f'<a href="{LICENCE_URL}">CC BY 4.0</a>, cropped. '
+        "Charts on the project pages are drawn from each project's own data."
+    )
+
+
+def _head(
+    title: str,
+    description: str,
+    url: str,
+    image: str,
+    base: str,
+    image_size: tuple[int, int] = OG_SIZE,
+) -> str:
+    fonts = "https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&display=swap"
+    width, height = image_size
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -117,8 +191,8 @@ def _head(title: str, description: str, url: str, image: str, base: str) -> str:
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}{url}">
 <meta property="og:image" content="{SITE}{image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
+<meta property="og:image:width" content="{width}">
+<meta property="og:image:height" content="{height}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{base}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,10 +205,14 @@ def _head(title: str, description: str, url: str, image: str, base: str) -> str:
 def render(content: dict, metrics: dict) -> str:
     """Return the home page."""
     links = content["links"]
-    hero = content["hero"]
     exams = "".join(f"<li>{escape(b)}</li>" for b in content["badges"])
-    bands = "".join(_band(c, metrics) for c in content["featured"])
-    small = "".join(_small(c, metrics) for c in content["more"])
+    featured = content["featured"]
+    slots = plate_slots(len(featured))
+    plates = "".join(
+        _plate(card, metrics, slot, eager=(i == 0))
+        for i, (card, slot) in enumerate(zip(featured, slots, strict=True))
+    )
+    more = "".join(_plate(card, metrics) for card in content["more"])
     honors = "".join(f"<li><h3>{escape(h)}</h3></li>" for h in content["honors"])
     title = f"{content['name']}, actuarial portfolio"
     others = (
@@ -154,31 +232,27 @@ def render(content: dict, metrics: dict) -> str:
   <nav>{nav}</nav>
 </header>
 <main id="top">
-<section class="hero">
-  <figure>
-    <img src="assets/fig/hero.jpg" width="2000" height="520" alt="{escape(hero["alt"])}">
-    <figcaption>{escape(hero["caption"])}</figcaption>
-  </figure>
-  <div class="intro">
-    <h1>{escape(content["name"])} <small>({escape(content["nickname"])})</small></h1>
-    <div>
-      <p class="lead">{escape(content["headline"])}.</p>
-      <p>{escape(content["summary"])}</p>
-      <ul class="exams">{exams}</ul>
-      <p class="links"><a class="go" href="#projects">See the projects</a>
-      {others}<a href="{email}">Email</a></p>
-    </div>
+<section class="opening">
+  <h1>{escape(content["name"])} <small>({escape(content["nickname"])})</small></h1>
+  <div>
+    <p class="lead">{escape(content["headline"])}.</p>
+    <p>{escape(content["summary"])}</p>
+    <ul class="exams">{exams}</ul>
+    <p class="links"><a class="go" href="#projects">See the projects</a>
+    {others}<a href="{email}">Email</a></p>
   </div>
 </section>
 <section id="projects" aria-labelledby="h-projects">
-  <div class="intro">
-    <h2 id="h-projects">Five actuarial projects</h2>
-    <p>{escape(content["disclosure"])} The pictures are drawn from each project's own data.</p>
-  </div>{bands}
+  <div class="section-head">
+    <h2 id="h-projects">Actuarial projects</h2>
+    <p>How these were built: {escape(content["disclosure"])}</p>
+  </div>
+  <div class="plates">{plates}
+  </div>
 </section>
 <section aria-labelledby="h-more">
-  <div class="intro"><h2 id="h-more">Also built</h2><p></p></div>
-  <div class="trio">{small}
+  <div class="section-head"><h2 id="h-more">Also built</h2></div>
+  <div class="trio">{more}
   </div>
 </section>
 <section class="intro cv" id="experience" aria-labelledby="h-exp">
@@ -197,32 +271,43 @@ def render(content: dict, metrics: dict) -> str:
 </section>
 </main>
 <footer>
-  <a href="https://github.com/nguyenmaudung/nguyenmaudung.github.io">Source of this page</a>
+  <p><a href="{REPO_URL}">Source of this page</a></p>
+  <p class="credit">{_photo_note()}</p>
 </footer>
 </body>
 </html>
 """
 
 
-def render_project(card: dict, content: dict, metrics: dict) -> str:
+def render_project(card: dict, content: dict, metrics: dict, root: Path = ROOT) -> str:
     """Return the page of one project (also the link preview for it)."""
     finding = fill(card["finding"], metrics)
     title = f"{card['name']} by {content['name']}"
     wide = {**card, "layout": card.get("layout", "right")}
     url = f"p/{card['key']}/"
-    return f"""{_head(title, finding + ".", url, f"assets/covers/{card['key']}.jpg", "../../")}
+    cover = f"assets/covers/{card['key']}.jpg"
+    if (root / cover).is_file():
+        image, image_size = cover, OG_SIZE
+    else:
+        image, image_size = f"assets/photos/{card['key']}.jpg", PHOTO_SIZE
+    band = _band(wide, metrics, "../../", "h1", eager=False, root=root)
+    return f"""{_head(title, finding + ".", url, image, "../../", image_size)}
 <body>
 <header class="top">
   <a href="../../"><b>{escape(content["name"])}</b></a>
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
-<main>{_band(wide, metrics, "../../", "h1", eager=True)}
+<main>
+<figure class="banner">{_photo(card, "../../", eager=True)}</figure>{band}
 <section class="intro">
   <h2>How it was built</h2>
-  <p>{escape(content["disclosure"])}</p>
+  <p>{escape(content["disclosure"][0].upper() + content["disclosure"][1:])}</p>
 </section>
 </main>
-<footer><a href="../../">{escape(content["name"])}, actuarial portfolio</a></footer>
+<footer>
+  <p><a href="../../">{escape(content["name"])}, actuarial portfolio</a></p>
+  <p class="credit">{_photo_note()}</p>
+</footer>
 </body>
 </html>
 """
@@ -234,7 +319,7 @@ def pages(root: Path = ROOT) -> dict[str, str]:
     metrics = json.loads((root / "data" / "metrics.json").read_text(encoding="utf-8"))
     out = {"index.html": render(content, metrics)}
     for card in content["featured"] + content["more"]:
-        out[f"p/{card['key']}/index.html"] = render_project(card, content, metrics)
+        out[f"p/{card['key']}/index.html"] = render_project(card, content, metrics, root)
     return out
 
 

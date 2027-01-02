@@ -42,7 +42,16 @@
     "brailleguard": {
       "repo": "https://github.com/nguyenmaudung/braille-ai-jam-2026",
       "live": "https://nguyenmaudung-brailleguard.streamlit.app/",
-      "metrics": {}
+      "metrics": {
+        "pages": 28,
+        "cells": 4971,
+        "changes": 754,
+        "missed": 0,
+        "missed_uneven": 2,
+        "cell_accuracy_pct": 93.9,
+        "false_alarm_pct": 2.8,
+        "abstain_pct": 27
+      }
     },
     "finhub": {
       "repo": "https://github.com/nguyenmaudung/finhub-tracker",
@@ -73,6 +82,51 @@
         "comauto_error_pct": -12.0,
         "ppauto_error_pct": -0.4,
         "wkcomp_error_pct": -4.9
+      }
+    },
+    "ifrs17": {
+      "repo": "https://github.com/nguyenmaudung/ifrs17-term-life",
+      "live": "https://nguyenmaudung.github.io/ifrs17-term-life/",
+      "metrics": {
+        "profit_year_1": 159,
+        "pricing_profit_year_1": -1512,
+        "total_profit": 4253,
+        "margin": 1055,
+        "risk_adjustment": 796
+      }
+    },
+    "typhoon": {
+      "repo": "https://github.com/nguyenmaudung/vietnam-typhoon-cover",
+      "live": "https://nguyenmaudung.github.io/vietnam-typhoon-cover/",
+      "metrics": {
+        "da_nang_average_pct": 10.7,
+        "da_nang_low_pct": 6.1,
+        "da_nang_high_pct": 15.8,
+        "da_nang_premium_jma_pct": 13.6,
+        "da_nang_premium_jtwc_pct": 22.0,
+        "cities_priced": 5,
+        "cities_refused": 5,
+        "paid_per_100_2011_2025": 112,
+        "storms_used": 331
+      }
+    },
+    "ledger": {
+      "repo": "https://github.com/nguyenmaudung/claims-ledger-postgres",
+      "live": "https://nguyenmaudung.github.io/claims-ledger-postgres/",
+      "metrics": {
+        "policies": 12000,
+        "claims_reported": 489,
+        "ledger_entries": 2630,
+        "paid_eur": "758,089.53",
+        "case_reserve_eur": "43,812.34",
+        "incurred_eur": "801,901.87",
+        "ibnr_eur": "49,885.21",
+        "unpaid_eur_whole": "93,698",
+        "ibnr_eur_whole": "49,885",
+        "database_rules": 75,
+        "mutations": 121,
+        "planted_defects_caught": 17,
+        "reconciliation_difference_eur": "0.00"
       }
     }
   }

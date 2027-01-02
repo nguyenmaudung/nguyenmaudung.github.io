@@ -16,7 +16,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -25,6 +25,7 @@
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
 <main>
+<figure class="banner"><img src="../../assets/photos/pricing.jpg" width="1344" height="756" alt="Top-down close-up of wet cracked dark asphalt crossed by a worn, flaking yellow painted line" style="object-position:22% 50%"></figure>
 <article class="band left" id="pricing" style="--ground:#ffcc00;--ink:#111111">
   <div class="words">
     <p class="name">Motor insurance pricing</p>
@@ -33,13 +34,16 @@
     <ul class="facts"><li>Ranking of risk (Gini): 0.315 for the GLM, 0.356 for boosting</li><li>Without the large claims, predicted over actual is 0.994</li><li>A quote simulator shows how each rating factor moves the price</li></ul>
     <p class="links"><a class="go" href="https://nguyenmaudung-motor-pricing.streamlit.app/" aria-label="Open the app: Motor insurance pricing">Open the app</a><a href="https://github.com/nguyenmaudung/auto-claims-pure-premium-glm-tweedie" aria-label="Code: Motor insurance pricing">Code</a></p>
   </div>
-  <figure><img src="../../assets/fig/pricing.jpg" width="1200" height="800" alt="Scatter of policies by driver age and bonus-malus level, larger dots for higher predicted cost"><figcaption>A sample of 20,000 policies. Driver&#x27;s age runs across, the bonus-malus level runs up, and bigger dots cost more.</figcaption></figure>
+  <figure><img src="../../assets/fig/pricing.jpg" width="1200" height="800" loading="lazy" alt="Scatter of policies by driver age and bonus-malus level, larger dots for higher predicted cost"><figcaption>A sample of 20,000 policies. Driver&#x27;s age runs across, the bonus-malus level runs up, and bigger dots cost more.</figcaption></figure>
 </article>
 <section class="intro">
   <h2>How it was built</h2>
-  <p>How these were built: with AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.</p>
+  <p>With AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.</p>
 </section>
 </main>
-<footer><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></footer>
+<footer>
+  <p><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></p>
+  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data.</p>
+</footer>
 </body>
 </html>

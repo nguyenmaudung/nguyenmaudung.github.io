@@ -5,15 +5,62 @@
   "summary": "I am applying to study actuarial science and data analytics in the U.S. from Fall 2027. I like turning uncertain money questions into models that can be checked.",
   "badges": [
     "Passed SOA Exam P, November 2026 (preliminary result)",
-    "Preparing for SOA Exam FM"
+    "Sitting SOA Exam FM in February 2027",
+    "SOA Affiliate Member"
   ],
   "links": {
     "linkedin": "https://www.linkedin.com/in/dung-mau-nguyen",
     "github": "https://github.com/nguyenmaudung",
     "email": "mailto:nguyenmaudung79@gmail.com"
   },
-  "disclosure": "How these were built: with AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.",
+  "disclosure": "with AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.",
   "featured": [
+    {
+      "key": "reserving",
+      "name": "Loss reserving on Schedule P",
+      "ground": "#eef5ea",
+      "ink": "#163726",
+      "layout": "top",
+      "finding": "A 2007 estimate for commercial auto came out {reserving.comauto_error_pct:abs}% short",
+      "line": "Schedule P filings across {reserving.segments} segments test chain ladder, Mack, Bornhuetter-Ferguson and {reserving.simulations} bootstrap draws against later paid claims.",
+      "what": "U.S. insurers' Schedule P filings sit in a DuckDB warehouse. Chain ladder, Mack, Bornhuetter-Ferguson and bootstrap estimates use only what was known at the end of 2007. Ten years of later payments then mark the work.",
+      "facts": [
+        "Chain ladder on private auto: {reserving.ppauto_error_pct}%. Workers' compensation: {reserving.wkcomp_error_pct}%",
+        "{reserving.segments} segments and {reserving.simulations} bootstrap draws for the larger ones",
+        "Data checks found years with almost no reported premium and screen them out"
+      ],
+      "photo": {
+        "alt": "Water-filled rice terraces curving down green mountain slopes beneath a misty grey sky",
+        "focus": "50% 60%"
+      },
+      "alt": "Ledger of cumulative paid claims by accident year and months of development, with the latest known values in red and the unknown ones as question marks",
+      "caption": "Cumulative paid claims, commercial auto, in thousands of dollars. Red is the last figure known at the end of 2007; the question marks are what had to be estimated."
+    },
+    {
+      "key": "ifrs17",
+      "name": "One term policy through IFRS 17",
+      "ground": "#00525c",
+      "ink": "#ffffff",
+      "layout": "right",
+      "finding": "A policy that loses money in year one of pricing earns a profit under IFRS 17",
+      "line": "Year one earns ${ifrs17.profit_year_1} against a ${ifrs17.pricing_profit_year_1:abs} pricing loss, yet both methods reach ${ifrs17.total_profit} over twenty years on the same cash.",
+      "what": "In year one the pricing study books the acquisition costs at once and posts a ${ifrs17.pricing_profit_year_1:abs} loss, while IFRS 17 counts the future premiums that pay them back and reports ${ifrs17.profit_year_1} of profit. Over 20 years on the same cash both add up to ${ifrs17.total_profit}.",
+      "facts": [
+        "Contractual service margin of ${ifrs17.margin} at recognition, released as cover is given",
+        "Tests expected, higher-mortality, yield-curve and onerous scenarios on the same cash flows",
+        "Browser model and Excel workbook cross-checked against the Python engine"
+      ],
+      "photo": {
+        "alt": "Ten clear glass bottles lined up on a grey shelf against a slate wall, their water levels stepping down from left to right",
+        "focus": "50% 82%"
+      },
+      "links": {
+        "Live app": "https://nguyenmaudung.github.io/ifrs17-term-life/",
+        "Code": "https://github.com/nguyenmaudung/ifrs17-term-life"
+      },
+      "alt": "Two lines of running profit over twenty policy years: IFRS 17 starts above zero, pricing starts well below, and both end at the same total",
+      "caption": "Running profit from one policy. Pricing books the sales costs at once; IFRS 17 spreads them over the cover. The cash is the same, so the totals meet."
+    },
     {
       "key": "life",
       "name": "Life mortality and profit testing",
@@ -21,12 +68,17 @@
       "ink": "#ffffff",
       "layout": "right",
       "finding": "The mortality forecast lost to assuming no change",
+      "line": "A Lee-Carter model on {life.tables} U.S. life tables prices a term policy, with flat rates beating it ({life.backtest_rmse_flat} against {life.backtest_rmse_model}).",
       "what": "A Lee-Carter model projects U.S. death rates, then prices a 20-year term policy, sets its reserves and tests its profit. On the years held back for testing, simply assuming no improvement did better: an error of {life.backtest_rmse_flat} against {life.backtest_rmse_model}.",
       "facts": [
         "Base case: {life.margin_pct}% margin, {life.irr_pct}% IRR, payback in year {life.payback_year}",
         "The same profit test as an Excel workbook with live formulas",
         "{life.tables} U.S. life tables, 1997 to 2023"
       ],
+      "photo": {
+        "alt": "Black-and-white view of layered mountain ridges fading from dark foreground pines into pale haze",
+        "focus": "60% 50%"
+      },
       "alt": "One line per year showing deaths by age for U.S. men; the peak moves to older ages over time and 2021 is marked in red",
       "caption": "Deaths by age in the U.S. life tables for men, 1997 at the back and 2023 in front. Red is 2021.",
       "links": {
@@ -40,30 +92,19 @@
       "ink": "#111111",
       "layout": "left",
       "finding": "No model saw the biggest claims coming",
+      "line": "GLMs and boosting price {pricing.policies} French motor policies; even loaded for large claims, the GLM covers {pricing.loaded_gross_pa_glm} of test cost.",
       "what": "Claim frequency and severity GLMs, a Tweedie GLM and gradient boosting price {pricing.policies} French motor policies. Boosting ranks drivers best. Yet even with a loading for large claims, the GLM collects only {pricing.loaded_gross_pa_glm} of what the test policies cost.",
       "facts": [
         "Ranking of risk (Gini): {pricing.gini_glm} for the GLM, {pricing.gini_boost} for boosting",
         "Without the large claims, predicted over actual is {pricing.capped_pa_glm}",
         "A quote simulator shows how each rating factor moves the price"
       ],
+      "photo": {
+        "alt": "Top-down close-up of wet cracked dark asphalt crossed by a worn, flaking yellow painted line",
+        "focus": "22% 50%"
+      },
       "alt": "Scatter of policies by driver age and bonus-malus level, larger dots for higher predicted cost",
       "caption": "A sample of 20,000 policies. Driver's age runs across, the bonus-malus level runs up, and bigger dots cost more."
-    },
-    {
-      "key": "reserving",
-      "name": "Loss reserving on Schedule P",
-      "ground": "#eef5ea",
-      "ink": "#163726",
-      "layout": "top",
-      "finding": "A 2007 estimate for commercial auto came out {reserving.comauto_error_pct:abs}% short",
-      "what": "U.S. insurers' Schedule P filings sit in a DuckDB warehouse. Chain ladder, Mack, Bornhuetter-Ferguson and bootstrap estimates use only what was known at the end of 2007. Ten years of later payments then mark the work.",
-      "facts": [
-        "Chain ladder on private auto: {reserving.ppauto_error_pct}%. Workers' compensation: {reserving.wkcomp_error_pct}%",
-        "{reserving.segments} segments and {reserving.simulations} bootstrap draws for the larger ones",
-        "Data checks found years with almost no reported premium and screen them out"
-      ],
-      "alt": "Ledger of cumulative paid claims by accident year and months of development, with the latest known values in red and the unknown ones as question marks",
-      "caption": "Cumulative paid claims, commercial auto, in thousands of dollars. Red is the last figure known at the end of 2007; the question marks are what had to be estimated."
     },
     {
       "key": "risk",
@@ -72,12 +113,17 @@
       "ink": "#1b1b1b",
       "layout": "bottom",
       "finding": "One claim cost more than the {risk.small_claims_matched} smallest combined",
+      "line": "Frequency and severity models on {risk.claims} real claims show excess-of-loss cover cutting one-year capital from EUR {risk.capital_gross_meur}M to EUR {risk.capital_xl100_meur}M.",
       "what": "So an insurer's capital depends on how you model the tail. This project combines claim counts with {risk.claims} real claim sizes and asks what reinsurance buys. Cover above EUR 100,000 per claim cuts one-year capital from EUR {risk.capital_gross_meur}M to EUR {risk.capital_xl100_meur}M, under a stated cap on any single claim.",
       "facts": [
         "Total loss worked out by FFT, Panjer recursion and simulation as cross-checks",
         "Bounds on the chance of ruin, and the retention that lowers it most",
         "The tail fit is tested, and a rejected one is shown beside the one used"
       ],
+      "photo": {
+        "alt": "Three weathered orange buoys scattered across a calm grey sea fading into heavy mist",
+        "focus": "48% 68%"
+      },
       "alt": "Every motor claim as a dot on a log scale from ten euros to four million, with one claim far to the right",
       "caption": "Every paid claim is one dot, on a log scale. The cloud is thickest near EUR 1,200; the largest claim stands alone."
     },
@@ -88,61 +134,138 @@
       "ink": "#ffffff",
       "layout": "right",
       "finding": "Rates fall two points and an unhedged plan loses ${alm.down200_unimmunized_musd:abs}M",
+      "line": "Daily Treasury curves over {alm.curve_days} trading days value a ${alm.liability_pv_musd}M liability; matching key-rate durations turns the same drop into a ${alm.down200_matched_kusd}K gain.",
       "what": "Daily Treasury curves value a ${alm.liability_pv_musd}M long-dated liability. Two immunization methods and an exact cash-flow match protect it, and stress tests show what each one leaves open. With durations matched along the curve, the same fall leaves a small gain of ${alm.down200_matched_kusd}K.",
       "facts": [
         "{alm.curve_days} trading days of yield curves, built from official par yields",
         "Steeper, flatter and humped curves tested as well as parallel moves",
         "A question panel that answers only from the computed numbers"
       ],
+      "photo": {
+        "alt": "Black cast-iron beam balance on a slate bench, level, with the same iron weight on each pan",
+        "focus": "50% 60%"
+      },
       "alt": "Path of the two-year against the ten-year Treasury yield from 2022 to 2026, orange where the curve is inverted",
       "caption": "The 2-year yield against the 10-year, one step per trading day. Orange marks the inverted curve."
+    },
+    {
+      "key": "typhoon",
+      "name": "Vietnam typhoon cover",
+      "ground": "#cfe5e8",
+      "ink": "#142329",
+      "layout": "right",
+      "finding": "Same storms, two agencies: Đà Nẵng cover costs {typhoon.da_nang_premium_jma_pct}% or {typhoon.da_nang_premium_jtwc_pct}%",
+      "line": "Japanese and American wind records of {typhoon.storms_used} storms price the same policy differently, and {typhoon.cities_refused} of ten cities have too few storms to price.",
+      "what": "Parametric wind cover priced across ten Vietnamese coastal cities from {typhoon.storms_used} storm tracks (1977 to 2025). Đà Nẵng averages {typhoon.da_nang_average_pct}% of the limit a year (90% interval {typhoon.da_nang_low_pct}% to {typhoon.da_nang_high_pct}%), giving a {typhoon.da_nang_premium_jma_pct}% teaching price on JMA winds or {typhoon.da_nang_premium_jtwc_pct}% on JTWC. {typhoon.cities_priced} cities are priced and {typhoon.cities_refused} are refused for thin records.",
+      "facts": [
+        "Prices set through 2010 paid {typhoon.paid_per_100_2011_2025} per 100 of premium in 2011 to 2025 across the three priced cities",
+        "{typhoon.cities_priced} of ten cities pass the ten-storm rule; {typhoon.cities_refused} southern cities get no price",
+        "Teaching price with no damage data; Python, Excel and the browser page all give the same answer"
+      ],
+      "photo": {
+        "alt": "Grey-green sea from above, streaked with long lines of white foam",
+        "focus": "50% 55%"
+      },
+      "links": {
+        "Live app": "https://nguyenmaudung.github.io/vietnam-typhoon-cover/",
+        "Code": "https://github.com/nguyenmaudung/vietnam-typhoon-cover"
+      },
+      "alt": "Horizontal interval chart for ten Vietnamese coastal cities comparing average payout, 90% interval and premium on JMA winds and JTWC winds",
+      "caption": "Average payout, 90% interval and teaching premium for ten coastal cities on JMA winds and JTWC winds. Every JTWC price is higher, and the southern cities have too few storms to price."
+    },
+    {
+      "key": "ledger",
+      "name": "Claims ledger",
+      "ground": "#cdb8ff",
+      "ink": "#000000",
+      "layout": "right",
+      "fig_size": [1200, 760],
+      "finding": "€{ledger.unpaid_eur_whole} is still unpaid, but only €{ledger.ibnr_eur_whole} of it is IBNR",
+      "line": "Every reserve and payment on {ledger.claims_reported} motor claims stays on record, and the reserving triangle matches the PostgreSQL ledger to the cent.",
+      "what": "A motor claims ledger and reserving triangle run in one PostgreSQL 19 database in your browser. Across {ledger.policies} real French motor policies, {ledger.claims_reported} reported claims and {ledger.ledger_entries} immutable entries stand at EUR {ledger.paid_eur} paid, EUR {ledger.case_reserve_eur} in case reserves (EUR {ledger.incurred_eur} incurred) and EUR {ledger.ibnr_eur} IBNR. Claim amounts are real; dates, people and payment timing are simulated.",
+      "facts": [
+        "{ledger.database_rules} database rules, each tested in force and across {ledger.mutations} rule removals",
+        "Batch checks catch all {ledger.planted_defects_caught} planted defects with zero false alarms",
+        "Maximum difference between the reserving triangle and the ledger is EUR {ledger.reconciliation_difference_eur}"
+      ],
+      "photo": {
+        "alt": "Wall of grey-blue metal filing-cabinet drawers with label frames and one drawer pulled partway open on the lower right",
+        "focus": "68% 62%"
+      },
+      "links": {
+        "Live app": "https://nguyenmaudung.github.io/claims-ledger-postgres/",
+        "Code": "https://github.com/nguyenmaudung/claims-ledger-postgres"
+      },
+      "alt": "Stacked breakdown of total ultimate claim cost at 31 December 2026 into paid claims, case reserves and IBNR in black, white and lilac",
+      "caption": "Where each euro of ultimate stands at 31 December 2026: paid claims, case reserves and IBNR. Unpaid is ultimate minus paid; IBNR is ultimate minus incurred."
     }
   ],
   "more": [
     {
       "key": "finhub",
+      "name": "FinHub Tracker",
+      "ground": "#ff8d7a",
+      "ink": "#161616",
       "question": "How much should a family abroad save each month for college in the U.S.?",
+      "finding": "A college fund built for the average case falls short more than half the time",
+      "line": "A college-savings simulator tests {finhub.paths} market paths, where a safer target requires {finhub.loading_low_pct} to {finhub.loading_high_pct}% more monthly saving.",
       "what": "Plans U.S. college costs from abroad and stress-tests the fund on {finhub.paths} simulated markets. Being 90% sure takes {finhub.loading_low_pct} to {finhub.loading_high_pct}% more saving a month.",
+      "photo": {
+        "alt": "Crumpled blank receipt lying on a coral painted board, crossed by window shadows",
+        "focus": "50% 52%"
+      },
       "alt": "A receipt listing the monthly saving needed for two kinds of U.S. college, on average and to be 90% sure",
       "links": {
         "Live app": "https://nguyenmaudung.github.io/finhub-tracker/",
         "Code": "https://github.com/nguyenmaudung/finhub-tracker",
         "Derivation": "https://github.com/nguyenmaudung/finhub-tracker/blob/main/DERIVATION.md",
         "Model risk log": "https://github.com/nguyenmaudung/finhub-tracker/blob/main/POSTMORTEM.md"
-      },
-      "name": "FinHub Tracker",
-      "ground": "#ff8d7a",
-      "ink": "#161616",
-      "finding": "A college fund built for the average case falls short more than half the time"
+      }
     },
     {
       "key": "mathforge",
+      "name": "MathForge",
+      "ground": "#fbfdff",
+      "ink": "#14245c",
       "question": "Which SAT or AP math skills should a student practice next?",
+      "finding": "Practice that finds the gap first",
+      "line": "SAT and AP math practice that diagnoses weak skills, schedules spaced review and estimates mastery with actuarial credibility.",
       "what": "SAT and AP math: a short diagnosis, practice on the weak skills, review at the right time, with worked solutions. Skill estimates borrow from actuarial credibility theory.",
+      "photo": {
+        "alt": "Sheet of graph paper with a short wooden pencil resting at the lower right",
+        "focus": "60% 55%"
+      },
       "alt": "Hand-drawn curve and tangent line on graph paper",
       "links": {
         "Live app": "https://mathforge-blush.vercel.app",
         "Code": "https://github.com/nguyenmaudung/mathforge",
         "Method": "https://mathforge-blush.vercel.app/method"
-      },
-      "name": "MathForge",
-      "ground": "#fbfdff",
-      "ink": "#14245c",
-      "finding": "Practice that finds the gap first"
+      }
     },
     {
       "key": "brailleguard",
-      "question": "How could a prototype flag braille defects on medicine boxes?",
-      "what": "A prototype for checking the braille on medicine boxes: 9th of 840 entries and a Silver Award (Healthcare) at AI-JAM US 2026. My idea; I led a team of three. The inference is simulated, there is no trained model yet, and uploaded photos always go to a person.",
-      "alt": "The word paracetamol in embossed braille with one missing dot circled",
+      "name": "BrailleGuard AI",
+      "ground": "#eceae5",
+      "ink": "#1f1f1f",
+      "question": "Can a small model notice one wrong dot in a photo of braille?",
+      "finding": "In clear photos, every changed dot was caught or sent to a person",
+      "line": "A small model read {brailleguard.cell_accuracy_pct}% of {brailleguard.cells} braille cells on unseen book pages and left {brailleguard.abstain_pct}% of the lines to a person.",
+      "what": "It began as a prototype for checking the braille on medicine boxes: 9th of 840 entries and a Silver Award (Healthcare) at AI-JAM US 2026. My idea; I led a team of three. It now reads real photos with a small random forest. On {brailleguard.pages} unseen book pages it read {brailleguard.cell_accuracy_pct}% of {brailleguard.cells} cells exactly and missed {brailleguard.missed} of {brailleguard.changes} one-dot changes, or {brailleguard.missed_uneven} when the light was uneven. It has only been tested on book pages, not on medicine boxes, and every upload still goes to a person.",
+      "photo": {
+        "alt": "Page of embossed braille in side light, photographed from a real book",
+        "focus": "18% 50%"
+      },
+      "alt": "Real braille page with a yellow ring around every dot the model found and a dashed box around one word it declined to read",
       "links": {
         "Live app": "https://nguyenmaudung-brailleguard.streamlit.app",
         "Code": "https://github.com/nguyenmaudung/braille-ai-jam-2026"
       },
-      "name": "BrailleGuard AI",
-      "ground": "#eceae5",
-      "ink": "#1f1f1f",
-      "finding": "One missing dot can change the medicine"
+      "facts": [
+        "Whole book folders kept for testing, so no page is seen twice",
+        "False alarms on {brailleguard.false_alarm_pct}% of the unchanged lines",
+        "Photos from the Angelina Braille Images Dataset (Ilya Ovodov, CC BY 4.0)"
+      ],
+      "caption": "A page the model had not seen. Rings mark the dots it found; the dashed box is a word it declined. Words of one or two cells are skipped, and the loose dots come from the back of the page."
     }
   ],
   "experience": [
@@ -193,9 +316,5 @@
     "React",
     "Next.js",
     "Git and CI"
-  ],
-  "hero": {
-    "alt": "Heat map of U.S. Treasury yields by day and maturity, blue when low and red when high",
-    "caption": "U.S. Treasury yields on every trading day from 2022 to 2026. One-month rates at the bottom, thirty-year at the top; blue is low, red is high."
-  }
+  ]
 }

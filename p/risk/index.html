@@ -16,7 +16,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -25,6 +25,7 @@
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
 <main>
+<figure class="banner"><img src="../../assets/photos/risk.jpg" width="1344" height="756" alt="Three weathered orange buoys scattered across a calm grey sea fading into heavy mist" style="object-position:48% 68%"></figure>
 <article class="band bottom" id="risk" style="--ground:#ffffff;--ink:#1b1b1b">
   <div class="words">
     <p class="name">Collective risk, reinsurance and ruin</p>
@@ -33,13 +34,16 @@
     <ul class="facts"><li>Total loss worked out by FFT, Panjer recursion and simulation as cross-checks</li><li>Bounds on the chance of ruin, and the retention that lowers it most</li><li>The tail fit is tested, and a rejected one is shown beside the one used</li></ul>
     <p class="links"><a class="go" href="https://nguyenmaudung-risk-ruin.streamlit.app/" aria-label="Open the app: Collective risk, reinsurance and ruin">Open the app</a><a href="https://github.com/nguyenmaudung/collective-risk-ruin-lab" aria-label="Code: Collective risk, reinsurance and ruin">Code</a><a href="https://nguyenmaudung.github.io/collective-risk-ruin-lab/" aria-label="Runs without a server: Collective risk, reinsurance and ruin">Runs without a server</a></p>
   </div>
-  <figure><img src="../../assets/fig/risk.jpg" width="1400" height="620" alt="Every motor claim as a dot on a log scale from ten euros to four million, with one claim far to the right"><figcaption>Every paid claim is one dot, on a log scale. The cloud is thickest near EUR 1,200; the largest claim stands alone.</figcaption></figure>
+  <figure><img src="../../assets/fig/risk.jpg" width="1400" height="620" loading="lazy" alt="Every motor claim as a dot on a log scale from ten euros to four million, with one claim far to the right"><figcaption>Every paid claim is one dot, on a log scale. The cloud is thickest near EUR 1,200; the largest claim stands alone.</figcaption></figure>
 </article>
 <section class="intro">
   <h2>How it was built</h2>
-  <p>How these were built: with AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.</p>
+  <p>With AI coding assistants. Model figures come from tested code in the linked repositories, and no credentialed actuary has reviewed the work.</p>
 </section>
 </main>
-<footer><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></footer>
+<footer>
+  <p><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></p>
+  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data.</p>
+</footer>
 </body>
 </html>
