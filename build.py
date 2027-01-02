@@ -196,7 +196,9 @@ def render(content: dict, metrics: dict) -> str:
   <p class="links"><a class="go" href="{email}">Email me</a>{others}</p>
 </section>
 </main>
-<footer><a href="https://github.com/nguyenmaudung/nguyenmaudung.github.io">Source of this page</a></footer>
+<footer>
+  <a href="https://github.com/nguyenmaudung/nguyenmaudung.github.io">Source of this page</a>
+</footer>
 </body>
 </html>
 """
