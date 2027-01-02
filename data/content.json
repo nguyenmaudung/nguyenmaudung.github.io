@@ -44,7 +44,7 @@
       "chips": [
         "{pricing.policies} policies",
         "Gini {pricing.gini_glm} GLM, {pricing.gini_boost} boosting",
-        "predicted/actual {pricing.capped_pa_glm} capped, {pricing.loaded_gross_pa_glm} with large losses"
+        "predicted/actual {pricing.capped_pa_glm} capped, {pricing.loaded_gross_pa_glm} of all losses even with loading"
       ],
       "topics": [
         "GLM pricing",

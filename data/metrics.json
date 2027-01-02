@@ -9,8 +9,8 @@
         "margin_pct": 5.0,
         "irr_pct": 18.8,
         "payback_year": 9,
-        "e65_cohort": 19.35,
-        "e65_static": 18.2,
+        "e65_cohort": 19.34,
+        "e65_static": 18.19,
         "backtest_rmse_model": 0.114,
         "backtest_rmse_flat": 0.083,
         "longevity_floor_pct": 1.23
@@ -22,7 +22,7 @@
       "browser": "https://nguyenmaudung.github.io/collective-risk-ruin-lab/",
       "metrics": {
         "claims": 26444,
-        "tail_index": 0.9,
+        "tail_index": 0.94,
         "capital_gross_meur": 9.4,
         "capital_xl100_meur": 0.5
       }
@@ -35,7 +35,7 @@
         "curve_days": 1248,
         "liability_pv_musd": 16.3,
         "down200_unimmunized_musd": -2.37,
-        "down200_matched_kusd": 7.9
+        "down200_matched_kusd": 7.8
       }
     },
     "brailleguard": {

@@ -49,7 +49,7 @@
         <p class="question">What should a car insurance policy cost in claims, per year?</p>
         <h3>Motor insurance pricing: pure premium models</h3>
         <p>Fits claim frequency and severity GLMs and a Tweedie GLM on French motor liability policies, compares them with gradient boosting on held-out policies, and shows where all of them miss the large losses.</p>
-        <ul class="chips"><li class="chip">678,013 policies</li><li class="chip">Gini 0.315 GLM, 0.351 boosting</li><li class="chip">predicted/actual 0.994 capped, 0.75 with large losses</li></ul>
+        <ul class="chips"><li class="chip">678,013 policies</li><li class="chip">Gini 0.315 GLM, 0.351 boosting</li><li class="chip">predicted/actual 0.994 capped, 0.75 of all losses even with loading</li></ul>
         <ul class="topics"><li class="topic">GLM pricing</li><li class="topic">Tweedie</li><li class="topic">Model validation</li></ul>
         <div class="actions"><a class="btn" href="https://nguyenmaudung-motor-pricing.streamlit.app/" aria-label="Live app: Motor insurance pricing: pure premium models">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/auto-claims-pure-premium-glm-tweedie" aria-label="Code: Motor insurance pricing: pure premium models">Code</a></div>
       </div>
@@ -71,7 +71,7 @@
         <p class="question">How much capital does an auto insurer need, and what does reinsurance buy?</p>
         <h3>Collective risk, reinsurance and ruin</h3>
         <p>Models a year of auto claims with very large outliers, combines claim count and size three ways (FFT, Panjer recursion, simulation), and tests how quota share, excess-of-loss and stop-loss reinsurance change capital and the chance of ruin.</p>
-        <ul class="chips"><li class="chip">26,444 French motor claim amounts</li><li class="chip">heavy tail (GPD shape 0.9)</li><li class="chip">99.5% one-year capital: EUR 9.4M</li><li class="chip">EUR 0.5M with cover above EUR 100K per claim</li></ul>
+        <ul class="chips"><li class="chip">26,444 French motor claim amounts</li><li class="chip">heavy tail (GPD shape 0.94)</li><li class="chip">99.5% one-year capital: EUR 9.4M</li><li class="chip">EUR 0.5M with cover above EUR 100K per claim</li></ul>
         <ul class="topics"><li class="topic">Aggregate loss models</li><li class="topic">Reinsurance</li><li class="topic">Ruin theory</li></ul>
         <div class="actions"><a class="btn" href="https://nguyenmaudung-risk-ruin.streamlit.app/" aria-label="Live app: Collective risk, reinsurance and ruin">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/collective-risk-ruin-lab" aria-label="Code: Collective risk, reinsurance and ruin">Code</a><a class="btn" href="https://nguyenmaudung.github.io/collective-risk-ruin-lab/" aria-label="Browser version: Collective risk, reinsurance and ruin">Browser version</a></div>
       </div>
@@ -82,7 +82,7 @@
         <p class="question">How do you protect a long liability when the whole curve moves?</p>
         <h3>Treasury yield curve and asset-liability management</h3>
         <p>Builds daily U.S. Treasury yield curves, protects a long liability against rate moves with two immunization methods and exact cash-flow matching, and stress-tests the gap. A question panel answers only from the computed numbers.</p>
-        <ul class="chips"><li class="chip">1,248 daily curves</li><li class="chip">$16.3M liability</li><li class="chip">rates down 2 points: $2.37M lost unhedged, $7.9K gained with key-rate matching</li></ul>
+        <ul class="chips"><li class="chip">1,248 daily curves</li><li class="chip">$16.3M liability</li><li class="chip">rates down 2 points: $2.37M lost unhedged, $7.8K gained with key-rate matching</li></ul>
         <ul class="topics"><li class="topic">Exam FM</li><li class="topic">Immunization</li><li class="topic">Key rate durations</li></ul>
         <div class="actions"><a class="btn" href="https://nguyenmaudung-treasury-alm.streamlit.app/" aria-label="Live app: Treasury yield curve and asset-liability management">Live app</a><a class="btn" href="https://github.com/nguyenmaudung/actuarial-alm-yield-curve-copilot" aria-label="Code: Treasury yield curve and asset-liability management">Code</a><a class="btn" href="https://nguyenmaudung.github.io/actuarial-alm-yield-curve-copilot/" aria-label="Browser version: Treasury yield curve and asset-liability management">Browser version</a></div>
       </div>
