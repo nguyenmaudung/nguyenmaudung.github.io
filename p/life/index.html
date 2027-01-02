@@ -25,13 +25,13 @@
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
 <main>
-<figure class="banner"><img src="../../assets/photos/life.jpg" width="1344" height="756" alt="Black-and-white view of layered mountain ridges fading from dark foreground pines into pale haze" style="object-position:60% 50%"></figure>
+<figure class="banner"><img src="../../assets/photos/life.jpg" width="1344" height="756" alt="Cross-section of a cut tree trunk showing concentric annual growth rings" style="object-position:50% 50%"></figure>
 <article class="band right" id="life" style="--ground:#0b0b0b;--ink:#ffffff">
   <div class="words">
     <p class="name">Life mortality and profit testing</p>
     <h1>The mortality forecast lost to assuming no change</h1>
-    <p>A Lee-Carter model projects U.S. death rates, then prices a 20-year term policy, sets its reserves and tests its profit. On the years held back for testing, simply assuming no improvement did better: an error of 0.083 against 0.114.</p>
-    <ul class="facts"><li>Base case: 5.0% margin, 18.8% IRR, payback in year 9</li><li>The same profit test as an Excel workbook with live formulas</li><li>54 U.S. life tables, 1997 to 2023</li></ul>
+    <p>Checks 54 U.S. life tables (1997 to 2023, leaving 2017 out of every fit and backtest because it repeats 2016), fits a Lee-Carter mortality model to 1997-2019, then prices a 20-year term policy, sets its reserves and tests its profit. On the held-back years (2010 to 2019 without 2017), assuming no improvement gave a smaller typical error on log death rates (root-mean-square error 0.083 against 0.114, lower is better).</p>
+    <ul class="facts"><li>Base case: 5.0% margin, 18.8% IRR, payback in year 9</li><li>The same profit test as an Excel workbook with live formulas</li><li>54 U.S. life tables checked (1997 to 2023); 2017 is left out of fits as a copy of 2016</li></ul>
     <p class="links"><a class="go" href="https://nguyenmaudung-life-mortality.streamlit.app/" aria-label="Open the app: Life mortality and profit testing">Open the app</a><a href="https://github.com/nguyenmaudung/life-mortality-profit-testing" aria-label="Code: Life mortality and profit testing">Code</a><a href="https://nguyenmaudung.github.io/life-mortality-profit-testing/" aria-label="Runs without a server: Life mortality and profit testing">Runs without a server</a><a href="https://github.com/nguyenmaudung/life-mortality-profit-testing/blob/main/reports/profit_test.xlsx" aria-label="Excel workbook: Life mortality and profit testing">Excel workbook</a></p>
   </div>
   <figure><img src="../../assets/fig/life.jpg" width="1200" height="900" loading="lazy" alt="One line per year showing deaths by age for U.S. men; the peak moves to older ages over time and 2021 is marked in red"><figcaption>Deaths by age in the U.S. life tables for men, 1997 at the back and 2023 in front. Red is 2021.</figcaption></figure>
@@ -43,7 +43,7 @@
 </main>
 <footer>
   <p><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></p>
-  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data.</p>
+  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data; the MathForge sketch is an illustration.</p>
 </footer>
 </body>
 </html>

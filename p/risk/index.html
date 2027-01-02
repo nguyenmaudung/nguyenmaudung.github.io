@@ -25,13 +25,13 @@
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
 <main>
-<figure class="banner"><img src="../../assets/photos/risk.jpg" width="1344" height="756" alt="Three weathered orange buoys scattered across a calm grey sea fading into heavy mist" style="object-position:48% 68%"></figure>
+<figure class="banner"><img src="../../assets/photos/risk.jpg" width="1344" height="756" alt="One huge boulder resting alone on a beach covered with small pebbles" style="object-position:50% 50%"></figure>
 <article class="band bottom" id="risk" style="--ground:#ffffff;--ink:#1b1b1b">
   <div class="words">
     <p class="name">Collective risk, reinsurance and ruin</p>
     <h1>One claim cost more than the 8,800 smallest combined</h1>
-    <p>So an insurer&#x27;s capital depends on how you model the tail. This project combines claim counts with 26,444 real claim sizes and asks what reinsurance buys. Cover above EUR 100,000 per claim cuts one-year capital from EUR 9.4M to EUR 0.5M, under a stated cap on any single claim.</p>
-    <ul class="facts"><li>Total loss worked out by FFT, Panjer recursion and simulation as cross-checks</li><li>Bounds on the chance of ruin, and the retention that lowers it most</li><li>The tail fit is tested, and a rejected one is shown beside the one used</li></ul>
+    <p>Because a few extreme claims dominate total losses, an insurer&#x27;s capital depends heavily on how the tail is modeled. On a simulated 10,000-policy motor book built from 26,444 real claim sizes (capped at EUR 10M per claim), excess-of-loss cover above EUR 100,000 cuts one-year 99.5% capital from EUR 9.4M to EUR 0.5M.</p>
+    <ul class="facts"><li>Cross-checks exact numerical methods (FFT and Panjer recursion) against simulation for total annual claims</li><li>Estimates the chance of running out of surplus (ruin bounds) and the retention that lowers it most</li><li>The tail fit is tested, and a rejected one is shown beside the one used</li></ul>
     <p class="links"><a class="go" href="https://nguyenmaudung-risk-ruin.streamlit.app/" aria-label="Open the app: Collective risk, reinsurance and ruin">Open the app</a><a href="https://github.com/nguyenmaudung/collective-risk-ruin-lab" aria-label="Code: Collective risk, reinsurance and ruin">Code</a><a href="https://nguyenmaudung.github.io/collective-risk-ruin-lab/" aria-label="Runs without a server: Collective risk, reinsurance and ruin">Runs without a server</a></p>
   </div>
   <figure><img src="../../assets/fig/risk.jpg" width="1400" height="620" loading="lazy" alt="Every motor claim as a dot on a log scale from ten euros to four million, with one claim far to the right"><figcaption>Every paid claim is one dot, on a log scale. The cloud is thickest near EUR 1,200; the largest claim stands alone.</figcaption></figure>
@@ -43,7 +43,7 @@
 </main>
 <footer>
   <p><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></p>
-  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data.</p>
+  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data; the MathForge sketch is an illustration.</p>
 </footer>
 </body>
 </html>

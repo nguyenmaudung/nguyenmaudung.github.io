@@ -25,16 +25,16 @@
   <nav><a href="../../#projects">All projects</a></nav>
 </header>
 <main>
-<figure class="banner"><img src="../../assets/photos/ledger.jpg" width="1344" height="756" alt="Paper slips pushed one after another onto a brass bill spike on a wooden counter" style="object-position:68% 50%"></figure>
+<figure class="banner"><img src="../../assets/photos/ledger.jpg" width="1344" height="756" alt="Paper slips pushed one after another onto a brass bill spike on a wooden counter" style="object-position:68% 55%"></figure>
 <article class="band right" id="ledger" style="--ground:#cdb8ff;--ink:#000000">
   <div class="words">
     <p class="name">Claims ledger</p>
     <h1>€93,698 is still unpaid, but only €49,885 of it is IBNR</h1>
-    <p>A motor claims ledger and reserving triangle run in one PostgreSQL 19 database in your browser. Across 12,000 real French motor policies, 489 reported claims and 2,630 immutable entries stand at EUR 758,089.53 paid, EUR 43,812.34 in case reserves (EUR 801,901.87 incurred) and EUR 49,885.21 IBNR. Claim amounts are real; dates, people and payment timing are simulated.</p>
-    <ul class="facts"><li>75 database rules, each tested in force and across 121 rule removals</li><li>Batch checks catch all 17 planted defects with zero false alarms</li><li>Maximum difference between the reserving triangle and the ledger is EUR 0.00</li></ul>
+    <p>A motor claims ledger and reserving triangle run in one PostgreSQL 19 database in your browser. Across 12,000 real French motor policies, 489 reported claims (plus 2 not yet reported, 491 total) and 2,630 append-only entries stand at €758,089.53 paid, €43,812.34 in case reserves (€801,901.87 incurred) and €49,885.21 IBNR. Claim amounts are real; dates, people and payment timing are simulated.</p>
+    <ul class="facts"><li>77 database rules, each tested in force and across 124 rule removals</li><li>Batch checks catch all 17 planted defects with zero false alarms</li><li>Maximum difference between the reserving triangle and the ledger is €0.00</li></ul>
     <p class="links"><a class="go" href="https://nguyenmaudung.github.io/claims-ledger-postgres/" aria-label="Open the app: Claims ledger">Open the app</a><a href="https://github.com/nguyenmaudung/claims-ledger-postgres" aria-label="Code: Claims ledger">Code</a></p>
   </div>
-  <figure><img src="../../assets/fig/ledger.jpg" width="1200" height="760" loading="lazy" alt="Stacked breakdown of total ultimate claim cost at 31 December 2026 into paid claims, case reserves and IBNR in black, white and lilac"><figcaption>Where each euro of ultimate stands at 31 December 2026: paid claims, case reserves and IBNR. Unpaid is ultimate minus paid; IBNR is ultimate minus incurred.</figcaption></figure>
+  <figure><img src="../../assets/fig/ledger.jpg" width="1200" height="696" loading="lazy" alt="Stacked breakdown of total ultimate claim cost at 31 December 2026 into paid claims, case reserves and IBNR in black, white and lilac"><figcaption>Where each euro of ultimate stands at 31 December 2026: paid claims, case reserves and IBNR. Unpaid is ultimate minus paid; IBNR is ultimate minus incurred.</figcaption></figure>
 </article>
 <section class="intro">
   <h2>How it was built</h2>
@@ -43,7 +43,7 @@
 </main>
 <footer>
   <p><a href="../../">Nguyen Mau Dung, actuarial portfolio</a></p>
-  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data.</p>
+  <p class="credit">Photographs were generated with Gemini (Nano Banana) and show no real place. The braille photograph is real: <a href="https://github.com/IlyaOvodov/AngelinaDataset">Angelina Braille Images Dataset</a>, Ilya Ovodov, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped. Charts on the project pages are drawn from each project's own data; the MathForge sketch is an illustration.</p>
 </footer>
 </body>
 </html>

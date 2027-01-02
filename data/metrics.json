@@ -106,6 +106,8 @@
         "da_nang_premium_jtwc_pct": 22.0,
         "cities_priced": 5,
         "cities_refused": 5,
+        "cities_priced_jtwc": 7,
+        "cities_refused_both": 3,
         "paid_per_100_2011_2025": 112,
         "storms_used": 331
       }
@@ -116,6 +118,8 @@
       "metrics": {
         "policies": 12000,
         "claims_reported": 489,
+        "claims_unreported": 2,
+        "claims_total": 491,
         "ledger_entries": 2630,
         "paid_eur": "758,089.53",
         "case_reserve_eur": "43,812.34",
@@ -123,8 +127,8 @@
         "ibnr_eur": "49,885.21",
         "unpaid_eur_whole": "93,698",
         "ibnr_eur_whole": "49,885",
-        "database_rules": 75,
-        "mutations": 121,
+        "database_rules": 77,
+        "mutations": 124,
         "planted_defects_caught": 17,
         "reconciliation_difference_eur": "0.00"
       }

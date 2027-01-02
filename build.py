@@ -10,13 +10,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://nguyenmaudung.github.io/"
-TOKEN = re.compile(r"\{([a-z][a-z0-9_]*)\.([a-z0-9_]+)(:abs)?\}")
+TOKEN = re.compile(r"\{([a-z][a-z0-9_]*)\.([a-z0-9_]+)(:abs|:pct|:pct1)?\}")
 SIZES = {
+    "typhoon": (1200, 830),
     "life": (1200, 900),
     "pricing": (1200, 800),
     "reserving": (1200, 620),
     "risk": (1400, 620),
+    "ifrs17": (1200, 760),
     "alm": (1100, 900),
+    "brailleguard": (1200, 800),
 }
 SQUARE = (900, 900)
 PHOTO_SIZE = (1344, 756)
@@ -32,8 +35,13 @@ def fill(text: str, metrics: dict) -> str:
 
     def value(match: re.Match[str]) -> str:
         number = metrics["projects"][match[1]]["metrics"][match[2]]
-        if match[3]:
+        fmt = match[3]
+        if fmt == ":abs":
             number = abs(number)
+        elif fmt == ":pct":
+            return f"{number:.0%}"
+        elif fmt == ":pct1":
+            return f"{number:.1%}"
         return f"{number:,}" if isinstance(number, int) else str(number)
 
     return TOKEN.sub(value, text)
@@ -78,10 +86,10 @@ def _links(card: dict, metrics: dict) -> str:
 
 
 def _plate_links(card: dict, metrics: dict) -> str:
-    """Plain Open and Code links under a home-page plate."""
+    """Plain Live app and Code links under a home-page plate."""
     live, code = _project_urls(card, metrics)
     out = []
-    for label, url in (("Open", live), ("Code", code)):
+    for label, url in (("Live app", live), ("Code", code)):
         if url:
             name = f"{label}: {card['name']}"
             out.append(f'<a href="{escape(url)}" aria-label="{escape(name)}">{label}</a>')
@@ -165,7 +173,8 @@ def _photo_note() -> str:
         "The braille photograph is real: "
         f'<a href="{DATASET_URL}">Angelina Braille Images Dataset</a>, Ilya Ovodov, '
         f'<a href="{LICENCE_URL}">CC BY 4.0</a>, cropped. '
-        "Charts on the project pages are drawn from each project's own data."
+        "Charts on the project pages are drawn from each project's own data; "
+        "the MathForge sketch is an illustration."
     )
 
 
@@ -251,7 +260,10 @@ def render(content: dict, metrics: dict) -> str:
   </div>
 </section>
 <section aria-labelledby="h-more">
-  <div class="section-head"><h2 id="h-more">Also built</h2></div>
+  <div class="section-head">
+    <h2 id="h-more">Projects I started</h2>
+    <p>{escape(content["more_intro"])}</p>
+  </div>
   <div class="trio">{more}
   </div>
 </section>
@@ -260,7 +272,7 @@ def render(content: dict, metrics: dict) -> str:
   <ul class="rows">{"".join(_row(e) for e in content["experience"])}</ul>
   <h2>Education</h2>
   <ul class="rows">{"".join(_row(e) for e in content["education"])}</ul>
-  <h2>Honors</h2>
+  <h2>Honors and leadership</h2>
   <ul class="rows">{honors}</ul>
   <h2>{escape(content["skills_title"])}</h2>
   <p>{escape(", ".join(content["skills"]))}</p>
